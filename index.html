@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a0b">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="CupBoard crea páginas web a medida para tiendas, restaurantes y negocios locales. Cuéntanos tu idea y la convertimos en un sitio con identidad propia.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CupBoard">
+    <meta property="og:title" content="CupBoard | Páginas web a medida para tu negocio">
+    <meta property="og:description" content="Cuéntanos tu idea y la convertimos en una página web con identidad propia para tu tienda, restaurante o negocio local.">
+    <meta name="twitter:card" content="summary">
+    <title>CupBoard | Páginas web a medida para tu negocio</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="icono-cupboard" viewBox="-2 -2 84 114">
+            <rect class="icono-cuerpo" x="0" y="0" width="80" height="100" rx="6" stroke="currentColor" stroke-width="3"/>
+            <line x1="0" y1="18" x2="80" y2="18" stroke="currentColor" stroke-width="2"/>
+            <circle class="icono-acento" cx="12" cy="9" r="3"/>
+            <circle cx="22" cy="9" r="3" fill="currentColor"/>
+            <circle cx="32" cy="9" r="3" fill="currentColor"/>
+            <line x1="40" y1="18" x2="40" y2="100" stroke="currentColor" stroke-width="2"/>
+            <circle class="icono-acento" cx="32" cy="62" r="3.5"/>
+            <circle class="icono-acento" cx="48" cy="62" r="3.5"/>
+            <rect x="7" y="100" width="9" height="9" rx="2" fill="currentColor"/>
+            <rect x="64" y="100" width="9" height="9" rx="2" fill="currentColor"/>
+        </symbol>
+    </svg>
+
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+        <div class="wrap barra">
+            <a class="marca" href="index.html">
+                <svg class="marca__icono" width="26" height="36" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
+                <span class="marca__texto">Cup<strong>Board</strong></span>
+            </a>
+            <button class="menu" type="button" aria-controls="nav" aria-expanded="false" hidden>Menú</button>
+            <nav class="nav" id="nav" aria-label="Navegación principal">
+                <a href="index.html" aria-current="page">Inicio</a>
+                <a href="pages/nosotros.html">Nosotros</a>
+                <a href="pages/soluciones.html">Nuestras soluciones</a>
+                <a href="pages/insights.html">Guías</a>
+                <a class="boton" href="pages/contacto.html">Hablemos de tu proyecto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+        <section class="wrap portada">
+            <div>
+                <p class="etiqueta">¿Tienes un negocio y aún no cuentas con página web?</p>
+                <h1>Si lo puedes imaginar. Nosotros lo podemos crear.</h1>
+                <p class="bajada">
+                    Diseñamos páginas web a medida para tiendas, restaurantes y negocios locales.
+                    Tú nos cuentas qué imaginas y nosotros le damos forma, para que tus clientes
+                    descubran tus productos, reserven una mesa o encuentren tu local fácilmente.
+                </p>
+                <div class="acciones">
+                    <a class="boton" href="pages/contacto.html">Cuéntanos tu idea</a>
+                    <a class="enlace" href="pages/soluciones.html">Explorar soluciones →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap franja" aria-labelledby="titulo-rutas">
+            <h2 id="titulo-rutas">¿Qué quieres que haga tu cliente?</h2>
+            <div class="rutas">
+                <a href="pages/soluciones.html#tiendas">
+                    <span class="numero" aria-hidden="true">01</span>
+                    <span><strong>Descubrir lo que vendes</strong><small>Web para tiendas</small></span>
+                    <span aria-hidden="true">→</span>
+                </a>
+                <a href="pages/soluciones.html#restaurantes">
+                    <span class="numero" aria-hidden="true">02</span>
+                    <span><strong>Consultar la carta y reservar</strong><small>Web para restaurantes</small></span>
+                    <span aria-hidden="true">→</span>
+                </a>
+                <a href="pages/soluciones.html#locales">
+                    <span class="numero" aria-hidden="true">03</span>
+                    <span><strong>Encontrarte y pedir una cita</strong><small>Web para negocios locales</small></span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer__inner">
+            <div class="footer__brand">
+                <a class="marca" href="index.html">
+                    <svg class="marca__icono" width="26" height="36" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
+                    <span class="marca__texto">Cup<strong>Board</strong></span>
+                </a>
+                <p class="footer__text">
+                    Creamos páginas web a medida para que tu negocio sea fácil de encontrar y de contactar.
+                </p>
+            </div>
+
+            <nav class="footer__col" aria-label="Navegación del pie de página">
+                <h2 class="footer__title">Navegación</h2>
+                <ul class="footer__links">
+                    <li><a href="pages/nosotros.html">Nosotros</a></li>
+                    <li><a href="pages/soluciones.html">Nuestras soluciones</a></li>
+                    <li><a href="pages/insights.html">Guías</a></li>
+                    <li><a href="pages/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="wrap footer__bottom">
+            <p>© <span id="year">2026</span> CupBoard. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

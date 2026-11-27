@@ -1,0 +1,106 @@
+/* ==========================================
+    PÁGINA: NUESTRAS SOLUCIONES
+    Usa las variables y componentes de ../styles.css
+   ========================================== */
+
+/* Cada solución: título y texto a un lado, lista de lo que incluye al otro */
+.solucion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    padding-block: 3rem;
+    border-top: 1px solid var(--linea);
+}
+
+.solucion__texto {
+    max-width: 48ch;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+}
+
+.solucion__lista {
+    display: grid;
+    gap: .9rem;
+    margin: 0;
+    padding: 1.5rem;
+    list-style: none;
+    background: var(--panel);
+    border: 1px solid var(--linea);
+    border-radius: 1rem;
+}
+
+.solucion__lista li {
+    display: flex;
+    gap: .75rem;
+}
+
+.solucion__lista li::before {
+    content: "";
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    margin-top: .6em;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.solucion__nota {
+    max-width: 48ch;
+    margin-top: 1rem;
+    color: var(--suave);
+    font-size: .9rem;
+}
+
+/* Proceso: aquí la numeración sí es una secuencia real */
+.proceso-bloque {
+    padding-block: 3rem;
+    border-top: 1px solid var(--linea);
+}
+
+.proceso {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: paso;
+}
+
+.proceso li {
+    counter-increment: paso;
+    padding-top: 1rem;
+    border-top: 1px solid var(--linea);
+}
+
+.proceso li::before {
+    content: counter(paso);
+    display: block;
+    margin-bottom: .5rem;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.proceso strong {
+    display: block;
+    margin-bottom: .25rem;
+    color: var(--plata);
+    font-size: 1.1rem;
+}
+
+.proceso span {
+    color: var(--suave);
+}
+
+/* Cierre con llamada a la acción */
+.cierre {
+    padding-block: 3rem 5rem;
+    border-top: 1px solid var(--linea);
+}
+
+@media (min-width: 56em) {
+    .solucion {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+    }
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a0b">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Conoce quién está detrás de CupBoard, una agencia de páginas web interactivas para tiendas, restaurantes y negocios locales.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CupBoard">
+    <meta property="og:title" content="Nosotros | CupBoard">
+    <meta property="og:description" content="Conoce quién está detrás de CupBoard.">
+    <meta name="twitter:card" content="summary">
+    <title>Nosotros | CupBoard</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../css/nosotros.css">
+    <script type="module" src="../js/app.js"></script>
+</head>
+<body>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="icono-cupboard" viewBox="-2 -2 84 114">
+            <rect class="icono-cuerpo" x="0" y="0" width="80" height="100" rx="6" stroke="currentColor" stroke-width="3"/>
+            <line x1="0" y1="18" x2="80" y2="18" stroke="currentColor" stroke-width="2"/>
+            <circle class="icono-acento" cx="12" cy="9" r="3"/>
+            <circle cx="22" cy="9" r="3" fill="currentColor"/>
+            <circle cx="32" cy="9" r="3" fill="currentColor"/>
+            <line x1="40" y1="18" x2="40" y2="100" stroke="currentColor" stroke-width="2"/>
+            <circle class="icono-acento" cx="32" cy="62" r="3.5"/>
+            <circle class="icono-acento" cx="48" cy="62" r="3.5"/>
+            <rect x="7" y="100" width="9" height="9" rx="2" fill="currentColor"/>
+            <rect x="64" y="100" width="9" height="9" rx="2" fill="currentColor"/>
+        </symbol>
+    </svg>
+
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+        <div class="wrap barra">
+            <a class="marca" href="../index.html">
+                <svg class="marca__icono" width="26" height="36" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
+                <span class="marca__texto">Cup<strong>Board</strong></span>
+            </a>
+            <button class="menu" type="button" aria-controls="nav" aria-expanded="false" hidden>Menú</button>
+            <nav class="nav" id="nav" aria-label="Navegación principal">
+                <a href="../index.html">Inicio</a>
+                <a href="nosotros.html" aria-current="page">Nosotros</a>
+                <a href="soluciones.html">Nuestras soluciones</a>
+                <a href="insights.html">Guías</a>
+                <a class="boton" href="contacto.html">Hablemos de tu proyecto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+        <section class="wrap portada">
+            <div>
+                <h1>Detrás de CupBoard hay una sola persona.</h1>
+                <p class="bajada">
+                    Por ahora, CupBoard es un proyecto de una sola persona: yo diseño y construyo cada página,
+                    así que hablas directamente conmigo desde la primera idea hasta que tu página está en línea.
+                </p>
+                <!-- PENDIENTE: añadir nombre, foto y trayectoria real cuando quieras mostrarlos. No se han inventado datos personales ni proyectos. -->
+            </div>
+        </section>
+
+        <section class="wrap historia" aria-labelledby="titulo-nombre">
+            <div>
+                <h2 id="titulo-nombre">Por qué CupBoard</h2>
+                <p class="historia__texto">
+                    En un armario se guarda la ropa, y la ropa es parte de lo que hace atractiva a una persona.
+                    En CupBoard, en vez de ropa, se guardan las páginas web que le dan atractivo a tu negocio.
+                </p>
+            </div>
+            <svg class="historia__icono" viewBox="-2 -2 84 114" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
+        </section>
+
+        <section class="wrap compromisos" aria-labelledby="titulo-compromisos">
+            <h2 id="titulo-compromisos">Qué puedes esperar</h2>
+            <ul class="compromisos__lista">
+                <li>Hablas directamente con quien diseña y construye tu página</li>
+                <li>Ves cómo se verá tu página antes de que se construya</li>
+                <li>Una página pensada para que tus clientes te encuentren y te contacten</li>
+                <li>Un servicio enfocado en páginas web interactivas, sin tienda online ni pagos en línea</li>
+            </ul>
+        </section>
+
+        <section class="wrap cierre" aria-labelledby="titulo-cierre">
+            <h2 id="titulo-cierre">¿Tienes una idea para tu negocio?</h2>
+            <p class="cierre__texto">Cuéntame qué imaginas y vemos cómo convertirlo en una página web.</p>
+            <div class="acciones">
+                <a class="boton" href="contacto.html">Cuéntanos tu idea</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer__inner">
+            <div class="footer__brand">
+                <a class="marca" href="../index.html">
+                    <svg class="marca__icono" width="26" height="36" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
+                    <span class="marca__texto">Cup<strong>Board</strong></span>
+                </a>
+                <p class="footer__text">
+                    Creamos páginas web a medida para que tu negocio sea fácil de encontrar y de contactar.
+                </p>
+            </div>
+
+            <nav class="footer__col" aria-label="Navegación del pie de página">
+                <h2 class="footer__title">Navegación</h2>
+                <ul class="footer__links">
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="soluciones.html">Nuestras soluciones</a></li>
+                    <li><a href="insights.html">Guías</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="wrap footer__bottom">
+            <p>© <span id="year">2026</span> CupBoard. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

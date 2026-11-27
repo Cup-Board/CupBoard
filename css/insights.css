@@ -1,0 +1,108 @@
+/* ==========================================
+    PÁGINA: GUÍAS (insights.html)
+    Usa las variables y componentes de ../styles.css
+   ========================================== */
+
+/* Texto solo para lectores de pantalla */
+.solo-lector {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Filtros: solo aparecen si JavaScript funciona */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding-bottom: 2rem;
+}
+
+.filtro {
+    min-height: 44px;
+    padding: .4rem 1rem;
+    border: 1px solid var(--borde-campo);
+    border-radius: .5rem;
+    background: var(--panel);
+    color: var(--plata);
+    font-weight: 600;
+}
+
+.filtro:hover { border-color: var(--plata); }
+
+.filtro[aria-pressed="true"] {
+    border-color: var(--plata);
+    background: var(--plata);
+    color: var(--fondo);
+}
+
+/* Cada guía: título y propósito a un lado, consejos al otro */
+.guia {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    padding-block: 3rem;
+    border-top: 1px solid var(--linea);
+}
+
+.guia h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+
+.guia__para {
+    margin-top: .5rem;
+    color: var(--suave);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.guia__intro {
+    max-width: 48ch;
+    margin-top: 1rem;
+    font-size: 1.05rem;
+}
+
+.guia__consejos {
+    display: grid;
+    gap: .9rem;
+    margin: 0;
+    padding: 1.5rem;
+    list-style: none;
+    background: var(--panel);
+    border: 1px solid var(--linea);
+    border-radius: 1rem;
+}
+
+.guia__consejos li { display: flex; gap: .75rem; }
+
+.guia__consejos li::before {
+    content: "";
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    margin-top: .6em;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* Cierre con llamada a la acción */
+.cierre {
+    padding-block: 3rem 5rem;
+    border-top: 1px solid var(--linea);
+}
+
+.cierre__texto {
+    max-width: 48ch;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+}
+
+@media (min-width: 56em) {
+    .guia {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+    }
+}

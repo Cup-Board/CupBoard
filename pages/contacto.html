@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- PENDIENTE: al elegir el servicio que recibirá el formulario, añadir su dominio a connect-src en esta política. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a0b">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Cuéntanos qué tipo de negocio tienes y qué quieres que haga tu página web. CupBoard te responde para seguir conversando.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CupBoard">
+    <meta property="og:title" content="Contacto | CupBoard">
+    <meta property="og:description" content="Cuéntanos tu idea y la convertimos en una página web para tu negocio.">
+    <meta name="twitter:card" content="summary">
+    <title>Contacto | CupBoard</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../css/contacto.css">
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/contacto.js"></script>
+</head>
+<body>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="icono-cupboard" viewBox="-2 -2 84 114">
+            <rect class="icono-cuerpo" x="0" y="0" width="80" height="100" rx="6" stroke="currentColor" stroke-width="3"/>
+            <line x1="0" y1="18" x2="80" y2="18" stroke="currentColor" stroke-width="2"/>
+            <circle class="icono-acento" cx="12" cy="9" r="3"/>
+            <circle cx="22" cy="9" r="3" fill="currentColor"/>
+            <circle cx="32" cy="9" r="3" fill="currentColor"/>
+            <line x1="40" y1="18" x2="40" y2="100" stroke="currentColor" stroke-width="2"/>
+            <circle class="icono-acento" cx="32" cy="62" r="3.5"/>
+            <circle class="icono-acento" cx="48" cy="62" r="3.5"/>
+            <rect x="7" y="100" width="9" height="9" rx="2" fill="currentColor"/>
+            <rect x="64" y="100" width="9" height="9" rx="2" fill="currentColor"/>
+        </symbol>
+    </svg>
+
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+        <div class="wrap barra">
+            <a class="marca" href="../index.html">
+                <svg class="marca__icono" width="26" height="36" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
+                <span class="marca__texto">Cup<strong>Board</strong></span>
+            </a>
+            <button class="menu" type="button" aria-controls="nav" aria-expanded="false" hidden>Menú</button>
+            <nav class="nav" id="nav" aria-label="Navegación principal">
+                <a href="../index.html">Inicio</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="soluciones.html">Nuestras soluciones</a>
+                <a href="insights.html">Guías</a>
+                <a class="boton" href="contacto.html" aria-current="page">Hablemos de tu proyecto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+        <section class="wrap portada">
+            <div>
+                <h1>Cuéntanos tu idea.</h1>
+                <p class="bajada">
+                    Dinos qué tipo de negocio tienes y qué te gustaría que hiciera tu página.
+                    Te respondemos para seguir conversando.
+                </p>
+            </div>
+        </section>
+
+        <section class="wrap contacto">
+            <div class="contacto__ayuda">
+                <h2>Qué conviene contarnos</h2>
+                <ul>
+                    <li>A qué se dedica tu negocio</li>
+                    <li>Qué quieres que haga tu cliente en tu página</li>
+                    <li>Si ya tienes logo, fotos o textos</li>
+                </ul>
+                <!-- PENDIENTE: añadir aquí otras vías de contacto (correo, WhatsApp, redes) cuando estén confirmadas. -->
+            </div>
+
+            <!-- PENDIENTE: data-endpoint debe apuntar al servicio que reciba el formulario. Mientras esté vacío, el envío muestra un error al visitante. -->
+            <form class="formulario" id="formulario-contacto" novalidate data-endpoint="">
+                <div class="campo">
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="nombre-error">
+                    <p class="campo__error" id="nombre-error" hidden></p>
+                </div>
+
+                <div class="campo">
+                    <label for="correo">Correo electrónico</label>
+                    <input id="correo" name="correo" type="email" autocomplete="email" required maxlength="120" aria-describedby="correo-error">
+                    <p class="campo__error" id="correo-error" hidden></p>
+                </div>
+
+                <div class="campo">
+                    <label for="tipo-negocio">Tipo de negocio</label>
+                    <select id="tipo-negocio" name="tipo_negocio" required aria-describedby="tipo-negocio-error">
+                        <option value="">Elige una opción</option>
+                        <option value="tienda">Tienda</option>
+                        <option value="restaurante">Restaurante</option>
+                        <option value="local">Negocio local</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                    <p class="campo__error" id="tipo-negocio-error" hidden></p>
+                </div>
+
+                <div class="campo">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" required minlength="10" maxlength="1000" aria-describedby="mensaje-error"></textarea>
+                    <p class="campo__error" id="mensaje-error" hidden></p>
+                </div>
+
+                <div class="trampa" aria-hidden="true">
+                    <label for="web">Déjalo vacío</label>
+                    <input id="web" name="web" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <!-- PENDIENTE: confirmar este texto y enlazar la política de privacidad cuando exista. -->
+                <p class="formulario__nota">Usamos tus datos solo para responder a tu mensaje.</p>
+
+                <div class="estado" role="status" tabindex="-1" hidden></div>
+
+                <button class="boton" type="submit">Enviar mensaje</button>
+
+                <noscript><p class="sin-js">Para enviar el formulario necesitas activar JavaScript en tu navegador.</p></noscript>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer__inner">
+            <div class="footer__brand">
+                <a class="marca" href="../index.html">
+                    <svg class="marca__icono" width="26" height="36" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
+                    <span class="marca__texto">Cup<strong>Board</strong></span>
+                </a>
+                <p class="footer__text">
+                    Creamos páginas web a medida para que tu negocio sea fácil de encontrar y de contactar.
+                </p>
+            </div>
+
+            <nav class="footer__col" aria-label="Navegación del pie de página">
+                <h2 class="footer__title">Navegación</h2>
+                <ul class="footer__links">
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="soluciones.html">Nuestras soluciones</a></li>
+                    <li><a href="insights.html">Guías</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="wrap footer__bottom">
+            <p>© <span id="year">2026</span> CupBoard. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

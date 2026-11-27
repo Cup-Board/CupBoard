@@ -1,0 +1,81 @@
+/* ==========================================
+    PÁGINA: NOSOTROS
+    Usa las variables y componentes de ../styles.css
+   ========================================== */
+
+/* Historia del nombre: texto a un lado, el símbolo de la marca al otro */
+.historia {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem 4rem;
+    align-items: center;
+    padding-block: 3rem;
+    border-top: 1px solid var(--linea);
+}
+
+.historia__texto {
+    max-width: 52ch;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+}
+
+.historia__icono {
+    width: 7rem;
+    height: auto;
+    color: var(--plata);
+}
+
+/* Qué puede esperar el cliente */
+.compromisos {
+    padding-block: 3rem;
+    border-top: 1px solid var(--linea);
+}
+
+.compromisos__lista {
+    display: grid;
+    gap: .9rem;
+    max-width: 52rem;
+    margin: 1.5rem 0 0;
+    padding: 1.5rem;
+    list-style: none;
+    background: var(--panel);
+    border: 1px solid var(--linea);
+    border-radius: 1rem;
+}
+
+.compromisos__lista li {
+    display: flex;
+    gap: .75rem;
+}
+
+.compromisos__lista li::before {
+    content: "";
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    margin-top: .6em;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* Cierre con llamada a la acción */
+.cierre {
+    padding-block: 3rem 5rem;
+    border-top: 1px solid var(--linea);
+}
+
+.cierre__texto {
+    max-width: 48ch;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+}
+
+@media (min-width: 56em) {
+    .historia {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .historia__icono {
+        width: 9rem;
+    }
+}

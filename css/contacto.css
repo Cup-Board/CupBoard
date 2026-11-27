@@ -1,0 +1,96 @@
+/* ==========================================
+    PÁGINA: CONTACTO
+    Usa las variables y componentes de ../styles.css
+   ========================================== */
+
+.contacto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem 4rem;
+    padding-bottom: 5rem;
+}
+
+.contacto__ayuda h2 { font-size: 1.4rem; letter-spacing: -.02em; }
+
+.contacto__ayuda ul {
+    display: grid;
+    gap: .75rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contacto__ayuda li { display: flex; gap: .75rem; }
+
+.contacto__ayuda li::before {
+    content: "";
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    margin-top: .6em;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* Formulario */
+.formulario {
+    --error: #fca5a5;
+    --exito: #86efac;
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: var(--panel);
+    border: 1px solid var(--linea);
+    border-radius: 1rem;
+}
+
+.campo { display: grid; gap: .4rem; }
+
+.campo label { color: var(--plata); font-weight: 600; }
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: .65rem .85rem;
+    border: 1px solid var(--borde-campo);
+    border-radius: .5rem;
+    background: var(--fondo);
+    color: var(--plata);
+}
+
+.campo textarea { min-height: 9rem; resize: vertical; }
+
+.campo [aria-invalid="true"] { border-color: var(--error); }
+
+.campo__error { color: var(--error); font-size: .9rem; }
+
+.formulario__nota { color: var(--suave); font-size: .85rem; }
+
+/* Campo trampa anti-spam: fuera de pantalla, no es para personas */
+.trampa {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Mensaje de resultado (éxito o error) */
+.estado {
+    padding: .9rem 1rem;
+    border: 1px solid var(--borde-campo);
+    border-radius: .5rem;
+    background: var(--fondo);
+    color: var(--plata);
+}
+.estado[data-tipo="error"] { border-color: var(--error); color: var(--error); }
+.estado[data-tipo="exito"] { border-color: var(--exito); color: var(--exito); }
+
+.sin-js { color: var(--suave); }
+
+@media (min-width: 56em) {
+    .contacto { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+    .formulario { padding: 2rem; }
+}

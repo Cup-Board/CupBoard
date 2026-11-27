@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a0b">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Guías prácticas para preparar la página web de tu tienda, restaurante o negocio local: qué necesitas, cómo mostrar tus productos y cómo facilitar el contacto.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CupBoard">
+    <meta property="og:title" content="Guías para tu página web | CupBoard">
+    <meta property="og:description" content="Guías prácticas para preparar la página web de tu negocio.">
+    <meta name="twitter:card" content="summary">
+    <title>Guías para tu página web | CupBoard</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../css/insights.css">
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/insights.js"></script>
+</head>
+<body>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="icono-cupboard" viewBox="-2 -2 84 114">
+            <rect class="icono-cuerpo" x="0" y="0" width="80" height="100" rx="6" stroke="currentColor" stroke-width="3"/>
+            <line x1="0" y1="18" x2="80" y2="18" stroke="currentColor" stroke-width="2"/>
+            <circle class="icono-acento" cx="12" cy="9" r="3"/>
+            <circle cx="22" cy="9" r="3" fill="currentColor"/>
+            <circle cx="32" cy="9" r="3" fill="currentColor"/>
+            <line x1="40" y1="18" x2="40" y2="100" stroke="currentColor" stroke-width="2"/>
+            <circle class="icono-acento" cx="32" cy="62" r="3.5"/>
+            <circle class="icono-acento" cx="48" cy="62" r="3.5"/>
+            <rect x="7" y="100" width="9" height="9" rx="2" fill="currentColor"/>
+            <rect x="64" y="100" width="9" height="9" rx="2" fill="currentColor"/>
+        </symbol>
+    </svg>
+
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+        <div class="wrap barra">
+            <a class="marca" href="../index.html">
+                <svg class="marca__icono" width="26" height="36" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
+                <span class="marca__texto">Cup<strong>Board</strong></span>
+            </a>
+            <button class="menu" type="button" aria-controls="nav" aria-expanded="false" hidden>Menú</button>
+            <nav class="nav" id="nav" aria-label="Navegación principal">
+                <a href="../index.html">Inicio</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="soluciones.html">Nuestras soluciones</a>
+                <a href="insights.html" aria-current="page">Guías</a>
+                <a class="boton" href="contacto.html">Hablemos de tu proyecto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+        <section class="wrap portada">
+            <div>
+                <h1>Guías para preparar la página web de tu negocio.</h1>
+                <p class="bajada">
+                    Consejos prácticos para que tu página sea clara y fácil de usar,
+                    decidas o no trabajar con CupBoard.
+                </p>
+                <!-- PENDIENTE: estas guías son consejos generales redactados sin datos ni estadísticas. Revísalas y ajústalas a tu criterio antes de publicar. Más adelante se pueden añadir guías nuevas copiando un bloque <article class="guia">. -->
+            </div>
+        </section>
+
+        <section class="wrap" aria-label="Guías">
+            <div class="filtros" role="group" aria-label="Filtrar guías por tipo de negocio" hidden>
+                <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Todas</button>
+                <button class="filtro" type="button" data-filtro="tiendas" aria-pressed="false">Tiendas</button>
+                <button class="filtro" type="button" data-filtro="restaurantes" aria-pressed="false">Restaurantes</button>
+                <button class="filtro" type="button" data-filtro="locales" aria-pressed="false">Negocios locales</button>
+            </div>
+            <p class="solo-lector" id="filtro-aviso" role="status"></p>
+        </section>
+
+        <article class="wrap guia" id="guia-preparar" data-tipo="todos" aria-labelledby="titulo-guia-preparar">
+            <div>
+                <h2 id="titulo-guia-preparar">Qué preparar antes de pedir tu página web</h2>
+                <p class="guia__para">Para todos los negocios</p>
+                <p class="guia__intro">Tener esto a mano hace el proceso más rápido y ayuda a que tu página se parezca a tu negocio.</p>
+            </div>
+            <ul class="guia__consejos">
+                    <li>Tu logo y tus colores, si ya los tienes. Si no, lo conversamos.</li>
+                    <li>Fotos propias de tus productos, platos o local, con buena luz.</li>
+                    <li>Textos básicos: a qué te dedicas, qué ofreces y cómo contactarte.</li>
+                    <li>Tus horarios y tu dirección, actualizados.</li>
+                    <li>Una idea clara de lo que quieres que haga tu cliente: pedir una cita, reservar o consultar un producto.</li>
+            </ul>
+        </article>
+        <article class="wrap guia" id="guia-tiendas" data-tipo="tiendas" aria-labelledby="titulo-guia-tiendas">
+            <div>
+                <h2 id="titulo-guia-tiendas">Cómo mostrar tus productos sin tienda online</h2>
+                <p class="guia__para">Para tiendas</p>
+                <p class="guia__intro">Aunque no haya carrito, tu página puede ayudar a que te elijan si se entiende rápido qué tienes y cómo pedirlo.</p>
+            </div>
+            <ul class="guia__consejos">
+                    <li>Usa una foto clara por producto, con una luz y un fondo parecidos en todas.</li>
+                    <li>Dale a cada producto un nombre que tu cliente reconozca y una descripción corta.</li>
+                    <li>Agrupa los productos por categorías para que se encuentren sin buscar.</li>
+                    <li>Indica cómo consultar o pedir: un botón de contacto, tu horario y tu dirección.</li>
+            </ul>
+        </article>
+        <article class="wrap guia" id="guia-restaurantes" data-tipo="restaurantes" aria-labelledby="titulo-guia-restaurantes">
+            <div>
+                <h2 id="titulo-guia-restaurantes">Una carta digital que se lee bien en el móvil</h2>
+                <p class="guia__para">Para restaurantes</p>
+                <p class="guia__intro">Muchas personas consultarán tu carta desde el teléfono, así que conviene que se lea sin tener que ampliar.</p>
+            </div>
+            <ul class="guia__consejos">
+                    <li>Escribe la carta como texto en la página, no como foto ni PDF: se lee mejor y es más fácil de actualizar.</li>
+                    <li>Organiza los platos por categorías, como entradas, principales, postres y bebidas.</li>
+                    <li>Mantén los precios al día o indica con claridad que pueden cambiar.</li>
+                    <li>Si tu zona lo exige o tus clientes lo preguntan, indica los alérgenos de cada plato.</li>
+                    <li>Deja a la vista tu horario y cómo solicitar una reserva.</li>
+            </ul>
+        </article>
+        <article class="wrap guia" id="guia-locales" data-tipo="locales" aria-labelledby="titulo-guia-locales">
+            <div>
+                <h2 id="titulo-guia-locales">Cómo facilitar que te encuentren y pidan una cita</h2>
+                <p class="guia__para">Para negocios locales</p>
+                <p class="guia__intro">Quien busca un servicio cercano quiere saber enseguida dos cosas: dónde estás y cómo pedir su cita.</p>
+            </div>
+            <ul class="guia__consejos">
+                    <li>Pon tu dirección y un enlace para llegar en un lugar visible.</li>
+                    <li>Explica cada servicio en una o dos frases claras.</li>
+                    <li>Indica tus horarios y cómo se confirma una cita.</li>
+                    <li>Responde en la página las preguntas que más te hacen, como las formas de pago o si hay que reservar con antelación.</li>
+            </ul>
+        </article>
+
+        <section class="wrap cierre" aria-labelledby="titulo-cierre">
+            <h2 id="titulo-cierre">¿Quieres que lo hagamos juntos?</h2>
+            <p class="cierre__texto">Cuéntanos qué necesita tu negocio y te explicamos cómo lo resolveríamos.</p>
+            <div class="acciones">
+                <a class="boton" href="contacto.html">Cuéntanos tu idea</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer__inner">
+            <div class="footer__brand">
+                <a class="marca" href="../index.html">
+                    <svg class="marca__icono" width="26" height="36" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
+                    <span class="marca__texto">Cup<strong>Board</strong></span>
+                </a>
+                <p class="footer__text">
+                    Creamos páginas web a medida para que tu negocio sea fácil de encontrar y de contactar.
+                </p>
+            </div>
+
+            <nav class="footer__col" aria-label="Navegación del pie de página">
+                <h2 class="footer__title">Navegación</h2>
+                <ul class="footer__links">
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="soluciones.html">Nuestras soluciones</a></li>
+                    <li><a href="insights.html">Guías</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="wrap footer__bottom">
+            <p>© <span id="year">2026</span> CupBoard. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
