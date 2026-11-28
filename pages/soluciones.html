@@ -1,167 +1,1402 @@
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+    <meta http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#090a0b">
+    <meta name="theme-color" content="#101114">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="Páginas web interactivas para tiendas, restaurantes y negocios locales: catálogo, carta, solicitud de reservas y de citas. Sin tienda online ni pagos.">
+
+    <meta name="description"
+            content="Conoce las soluciones de CupBoard: páginas web Starter, Business y Premium, alojamiento y mantenimiento para negocios y profesionales.">
+
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CupBoard">
-    <meta property="og:title" content="Nuestras soluciones | CupBoard">
-    <meta property="og:description" content="Páginas web interactivas para tiendas, restaurantes y negocios locales.">
+    <meta property="og:title" content="Soluciones web | CupBoard">
+    <meta property="og:description"
+            content="Diseñamos páginas web informativas y corporativas adaptadas a cada negocio. Solicita tu propuesta personalizada.">
+
     <meta name="twitter:card" content="summary">
-    <title>Nuestras soluciones | CupBoard</title>
+
+    <title>Soluciones web | CupBoard</title>
+
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+    <!-- Estilos globales y estilos de la página -->
     <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../css/silver-minimal.css">
     <link rel="stylesheet" href="../css/soluciones.css">
+
+    <!-- JavaScript externo -->
     <script type="module" src="../js/app.js"></script>
 </head>
+
+
 <body>
+
+    <!-- ICONO DE MARCA -->
+
     <svg class="sprite" aria-hidden="true" focusable="false">
         <symbol id="icono-cupboard" viewBox="-2 -2 84 114">
-            <rect class="icono-cuerpo" x="0" y="0" width="80" height="100" rx="6" stroke="currentColor" stroke-width="3"/>
-            <line x1="0" y1="18" x2="80" y2="18" stroke="currentColor" stroke-width="2"/>
+
+            <rect class="icono-cuerpo"
+                    x="0" y="0" width="80" height="100" rx="6"
+                    stroke="currentColor" stroke-width="3"/>
+
+            <line x1="0" y1="18" x2="80" y2="18"
+                    stroke="currentColor" stroke-width="2"/>
+
             <circle class="icono-acento" cx="12" cy="9" r="3"/>
             <circle cx="22" cy="9" r="3" fill="currentColor"/>
             <circle cx="32" cy="9" r="3" fill="currentColor"/>
-            <line x1="40" y1="18" x2="40" y2="100" stroke="currentColor" stroke-width="2"/>
+
+            <line x1="40" y1="18" x2="40" y2="100"
+                    stroke="currentColor" stroke-width="2"/>
+
             <circle class="icono-acento" cx="32" cy="62" r="3.5"/>
             <circle class="icono-acento" cx="48" cy="62" r="3.5"/>
-            <rect x="7" y="100" width="9" height="9" rx="2" fill="currentColor"/>
-            <rect x="64" y="100" width="9" height="9" rx="2" fill="currentColor"/>
+
+            <rect x="7" y="100" width="9" height="9" rx="2"
+                    fill="currentColor"/>
+
+            <rect x="64" y="100" width="9" height="9" rx="2"
+                    fill="currentColor"/>
+
         </symbol>
     </svg>
 
-    <a class="salto" href="#contenido">Saltar al contenido</a>
 
-    <header class="cabecera">
-        <div class="wrap barra">
-            <a class="marca" href="../index.html">
-                <svg class="marca__icono" width="26" height="36" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
-                <span class="marca__texto">Cup<strong>Board</strong></span>
+    <!-- ACCESIBILIDAD -->
+
+    <a class="salto" href="#contenido">
+        Saltar al contenido
+    </a>
+
+
+
+    <!-- =====================================
+         NAVEGACIÓN
+    ====================================== -->
+
+    <header class="cabecera site-header">
+
+        <div class="wrap barra site-header__inner">
+
+            <a class="marca site-logo"
+               href="../index.html"
+               aria-label="CupBoard, inicio">
+
+                <svg class="marca__icono"
+                     width="26"
+                     height="36"
+                     aria-hidden="true"
+                     focusable="false">
+
+                    <use href="#icono-cupboard"></use>
+
+                </svg>
+
+                <span class="marca__texto">
+                    Cup<strong>Board</strong>
+                </span>
+
             </a>
-            <button class="menu" type="button" aria-controls="nav" aria-expanded="false" hidden>Menú</button>
-            <nav class="nav" id="nav" aria-label="Navegación principal">
-                <a href="../index.html">Inicio</a>
-                <a href="nosotros.html">Nosotros</a>
-                <a href="soluciones.html" aria-current="page">Nuestras soluciones</a>
-                <a href="insights.html">Guías</a>
-                <a class="boton" href="contacto.html">Hablemos de tu proyecto</a>
+
+
+            <button class="menu"
+                    type="button"
+                    aria-controls="nav"
+                    aria-expanded="false"
+                    aria-label="Abrir menú de navegación"
+                    hidden>
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <nav class="nav site-nav"
+                 id="nav"
+                 aria-label="Navegación principal">
+
+                <a href="../index.html">
+                    Inicio
+                </a>
+
+                <a href="soluciones.html" aria-current="page">
+                    Soluciones
+                </a>
+
+                <a href="nosotros.html">
+                    Nosotros
+                </a>
+
+                <a href="insights.html">
+                    Guías
+                </a>
+
+                <a class="boton button button--primary nav__cta"
+                   href="contacto.html">
+
+                    Solicitar presupuesto
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
             </nav>
+
         </div>
+
     </header>
 
+
+
     <main id="contenido" tabindex="-1">
-        <section class="wrap portada">
-            <div>
-                <h1>Una web hecha para lo que hace tu negocio.</h1>
-                <p class="bajada">
-                    Diseñamos páginas web interactivas a partir de lo que tu cliente necesita hacer:
-                    ver, elegir, reservar o encontrarte. Nos enfocamos en que te descubran y te contacten.
-                    No incluimos tienda online ni pagos en línea.
+
+
+        <!-- =====================================
+             PRESENTACIÓN
+        ====================================== -->
+
+        <section class="page-hero solutions-hero">
+
+            <div class="container">
+
+                <span class="eyebrow">
+                    Nuestras soluciones
+                </span>
+
+                <h1>
+                    Una página web diseñada
+                    <span class="silver-text">
+                        para representar tu negocio.
+                    </span>
+                </h1>
+
+                <p>
+                    Cada negocio tiene una historia, una identidad
+                    y algo diferente que ofrecer.
+
+                    En CupBoard desarrollamos páginas web informativas
+                    y corporativas que ayudan a presentar tu trabajo,
+                    transmitir confianza y conectar con tus clientes.
                 </p>
+
+                <div class="solutions-hero__actions">
+
+                    <a class="button button--primary"
+                       href="contacto.html">
+
+                        Solicitar una cotización
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                    <a class="button button--secondary"
+                       href="#paquetes">
+
+                        Explorar paquetes
+                    </a>
+
+                </div>
+
+                <div class="solutions-hero__note">
+                    DISEÑO PERSONALIZADO · DESARROLLO WEB · ATENCIÓN DIRECTA
+                </div>
+
             </div>
+
         </section>
 
-        <section class="wrap solucion" id="tiendas" aria-labelledby="titulo-tiendas">
-            <div>
-                <h2 id="titulo-tiendas">Web para tiendas</h2>
-                <p class="solucion__texto">
-                    Para que tus clientes descubran lo que vendes antes de entrar al local o de escribirte.
+
+
+        <!-- =====================================
+             INTRODUCCIÓN A LOS PAQUETES
+        ====================================== -->
+
+        <section class="section solutions-packages"
+                 id="paquetes"
+                 aria-labelledby="packages-title">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        Nuestros paquetes
+                    </span>
+
+                    <h2 id="packages-title">
+                        El punto de partida para tu próximo proyecto.
+                    </h2>
+
+                    <p>
+                        Hemos organizado nuestros servicios en tres
+                        modalidades para facilitar la elección.
+
+                        Cada propuesta se adapta al alcance,
+                        las necesidades y los objetivos de tu negocio.
+                    </p>
+
+                </div>
+
+
+
+                <!-- TARJETAS DE PAQUETES -->
+
+                <div class="pricing-grid">
+
+
+                    <!-- STARTER -->
+
+                    <article class="pricing-card">
+
+                        <div class="pricing-card__top">
+
+                            <span class="pricing-card__number">
+                                01 / ESENCIAL
+                            </span>
+
+                            <span class="pricing-card__symbol">
+                                ◫
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            CupBoard Starter
+                        </h3>
+
+                        <p class="pricing-card__description">
+                            El primer espacio digital de tu negocio.
+                        </p>
+
+
+                        <div class="pricing-card__price">
+                            <strong>Cotización</strong>
+                            <span>Personalizada</span>
+                        </div>
+
+
+                        <p class="pricing-card__intro">
+                            Para pequeños negocios y profesionales
+                            que necesitan comenzar a tener presencia
+                            en Internet.
+                        </p>
+
+
+                        <div class="pricing-card__divider"></div>
+
+
+                        <h4>
+                            ¿Qué incluye?
+                        </h4>
+
+                        <ul class="feature-list">
+
+                            <li>
+                                Una página con hasta seis secciones.
+                            </li>
+
+                            <li>
+                                Diseño adaptable a todos los dispositivos.
+                            </li>
+
+                            <li>
+                                Presentación del negocio y sus servicios.
+                            </li>
+
+                            <li>
+                                Enlaces a WhatsApp y redes sociales.
+                            </li>
+
+                            <li>
+                                Información de contacto.
+                            </li>
+
+                            <li>
+                                Optimización SEO inicial.
+                            </li>
+
+                        </ul>
+
+
+                        <a class="button button--secondary pricing-card__button"
+                           href="contacto.html?paquete=starter">
+
+                            Cotizar Starter
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </article>
+
+
+
+                    <!-- BUSINESS -->
+
+                    <article class="pricing-card pricing-card--featured">
+
+                        <span class="pricing-card__badge">
+                            Mayor versatilidad
+                        </span>
+
+
+                        <div class="pricing-card__top">
+
+                            <span class="pricing-card__number">
+                                02 / COMPLETO
+                            </span>
+
+                            <span class="pricing-card__symbol">
+                                ▤
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            CupBoard Business
+                        </h3>
+
+                        <p class="pricing-card__description">
+                            Una presentación más completa y organizada.
+                        </p>
+
+
+                        <div class="pricing-card__price">
+                            <strong>Cotización</strong>
+                            <span>Personalizada</span>
+                        </div>
+
+
+                        <p class="pricing-card__intro">
+                            Para negocios que necesitan presentar
+                            diferentes servicios, áreas y contenidos
+                            de forma profesional.
+                        </p>
+
+
+                        <div class="pricing-card__divider"></div>
+
+
+                        <h4>
+                            Todo lo de Starter, además de:
+                        </h4>
+
+                        <ul class="feature-list">
+
+                            <li>
+                                Hasta cuatro páginas independientes.
+                            </li>
+
+                            <li>
+                                Diseño adaptado a la identidad del negocio.
+                            </li>
+
+                            <li>
+                                Secciones de servicios y galerías.
+                            </li>
+
+                            <li>
+                                Preguntas frecuentes.
+                            </li>
+
+                            <li>
+                                Formulario de contacto con recepción configurada.
+                            </li>
+
+                            <li>
+                                Integración con mapas.
+                            </li>
+
+                            <li>
+                                Optimización SEO y de rendimiento.
+                            </li>
+
+                        </ul>
+
+
+                        <a class="button button--primary pricing-card__button"
+                           href="contacto.html?paquete=business">
+
+                            Cotizar Business
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </article>
+
+
+
+                    <!-- PREMIUM -->
+
+                    <article class="pricing-card">
+
+                        <div class="pricing-card__top">
+
+                            <span class="pricing-card__number">
+                                03 / PERSONALIZADO
+                            </span>
+
+                            <span class="pricing-card__symbol">
+                                ◈
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            CupBoard Premium
+                        </h3>
+
+                        <p class="pricing-card__description">
+                            Una experiencia digital más personalizada.
+                        </p>
+
+
+                        <div class="pricing-card__price">
+                            <strong>Cotización</strong>
+                            <span>Personalizada</span>
+                        </div>
+
+
+                        <p class="pricing-card__intro">
+                            Para empresas y proyectos que buscan
+                            una presentación visual más elaborada
+                            y una estructura adaptada a sus necesidades.
+                        </p>
+
+
+                        <div class="pricing-card__divider"></div>
+
+
+                        <h4>
+                            Todo lo de Business, además de:
+                        </h4>
+
+
+                        <ul class="feature-list">
+
+                            <li>
+                                Hasta seis páginas dentro del alcance acordado.
+                            </li>
+
+                            <li>
+                                Diseño visual personalizado.
+                            </li>
+
+                            <li>
+                                Animaciones e interacciones sencillas.
+                            </li>
+
+                            <li>
+                                Componentes visuales específicos.
+                            </li>
+
+                            <li>
+                                Secciones adicionales acordadas.
+                            </li>
+
+                            <li>
+                                Revisión de accesibilidad.
+                            </li>
+
+                            <li>
+                                Optimización técnica avanzada dentro del proyecto.
+                            </li>
+
+                        </ul>
+
+
+                        <a class="button button--secondary pricing-card__button"
+                           href="contacto.html?paquete=premium">
+
+                            Cotizar Premium
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+
+                <p class="packages-disclaimer">
+                    Los paquetes representan alcances orientativos.
+                    El precio, las entregas, los plazos y las rondas
+                    de revisión se especifican en cada propuesta.
                 </p>
+
             </div>
-            <div>
-                <ul class="solucion__lista">
-                    <li>Catálogo de productos con fotos y descripción</li>
-                    <li>Filtros por categoría y buscador de productos</li>
-                    <li>Botón de contacto en cada producto para consultar disponibilidad</li>
-                    <li>Horarios, ubicación y enlaces a tus redes sociales</li>
-                </ul>
-                <p class="solucion__nota">La compra se acuerda contigo directamente: la página no tiene carrito ni cobra en línea.</p>
-            </div>
+
         </section>
 
-        <section class="wrap solucion" id="restaurantes" aria-labelledby="titulo-restaurantes">
-            <div>
-                <h2 id="titulo-restaurantes">Web para restaurantes</h2>
-                <p class="solucion__texto">
-                    Para que tus clientes consulten la carta desde el móvil y soliciten su mesa sin llamar.
-                </p>
+
+
+        <!-- =====================================
+             TIPOS DE NEGOCIO
+        ====================================== -->
+
+        <section class="section business-types"
+                 id="tipos-de-negocio"
+                 aria-labelledby="business-types-title">
+
+            <div class="container">
+
+                <div class="section-heading section-heading--split">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Sectores que atendemos
+                        </span>
+
+                        <h2 id="business-types-title">
+                            Diferentes negocios.
+                            Un espacio digital propio.
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Adaptamos la estructura y la presentación
+                        de cada página al tipo de actividad
+                        y al público que quieres alcanzar.
+                    </p>
+
+                </div>
+
+
+
+                <div class="business-type-grid">
+
+
+                    <article class="business-type-card"
+                             id="tiendas">
+
+                        <span class="business-type-card__number">
+                            01 / COMERCIO
+                        </span>
+
+                        <div class="business-type-card__icon"
+                             aria-hidden="true">
+                            ▤
+                        </div>
+
+                        <h3>
+                            Tiendas y comercios
+                        </h3>
+
+                        <p>
+                            Catálogos informativos, categorías
+                            de productos, fotografías y datos
+                            de contacto.
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="business-type-card"
+                             id="restaurantes">
+
+                        <span class="business-type-card__number">
+                            02 / GASTRONOMÍA
+                        </span>
+
+                        <div class="business-type-card__icon"
+                             aria-hidden="true">
+                            ◉
+                        </div>
+
+                        <h3>
+                            Restaurantes y cafeterías
+                        </h3>
+
+                        <p>
+                            Menús, fotografías, horarios,
+                            ubicación y medios para contactar
+                            con el establecimiento.
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="business-type-card"
+                             id="locales">
+
+                        <span class="business-type-card__number">
+                            03 / SERVICIOS
+                        </span>
+
+                        <div class="business-type-card__icon"
+                             aria-hidden="true">
+                            ↗
+                        </div>
+
+                        <h3>
+                            Negocios y profesionales
+                        </h3>
+
+                        <p>
+                            Presentación de servicios,
+                            especialidades, experiencia
+                            y canales de consulta.
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="business-type-card">
+
+                        <span class="business-type-card__number">
+                            04 / EMPRESAS
+                        </span>
+
+                        <div class="business-type-card__icon"
+                             aria-hidden="true">
+                            ▦
+                        </div>
+
+                        <h3>
+                            Empresas y organizaciones
+                        </h3>
+
+                        <p>
+                            Información corporativa,
+                            proyectos, equipo de trabajo
+                            y datos comerciales.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <div class="business-types__note">
+
+                    <span aria-hidden="true">i</span>
+
+                    <p>
+                        Nuestros catálogos y menús son informativos.
+                        No incluyen carritos de compra, inventarios,
+                        pagos en línea ni gestión de pedidos.
+                        CupBoard no ofrece tiendas online.
+                    </p>
+
+                </div>
+
             </div>
-            <div>
-                <ul class="solucion__lista">
-                    <li>Carta digital organizada por categorías y fácil de leer en el móvil</li>
-                    <li>Galería con fotos de tus platos y de tu local</li>
-                    <li>Solicitud de reserva que tú recibes y confirmas</li>
-                    <li>Horarios, dirección y enlace para llegar</li>
-                </ul>
-            </div>
+
         </section>
 
-        <section class="wrap solucion" id="locales" aria-labelledby="titulo-locales">
-            <div>
-                <h2 id="titulo-locales">Web para negocios locales</h2>
-                <p class="solucion__texto">
-                    Para peluquerías, consultas, talleres y otros negocios donde el cliente primero necesita encontrarte y pedir una cita.
-                </p>
+
+
+        <!-- =====================================
+             HOSTING Y MANTENIMIENTO
+        ====================================== -->
+
+        <section class="section hosting-section"
+                 id="hosting"
+                 aria-labelledby="hosting-title">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        Servicio posterior a la entrega
+                    </span>
+
+                    <h2 id="hosting-title">
+                        Tu página publicada.
+                        Nosotros cuidamos su parte técnica.
+                    </h2>
+
+                    <p>
+                        Podemos encargarnos del alojamiento y
+                        de determinadas tareas de mantenimiento
+                        para que no tengas que gestionar
+                        la parte técnica por tu cuenta.
+                    </p>
+
+                </div>
+
+
+
+                <div class="hosting-grid">
+
+
+                    <!-- HOSTING -->
+
+                    <article class="hosting-card">
+
+                        <div class="hosting-card__header">
+
+                            <div>
+                                <span class="hosting-card__label">
+                                    ALOJAMIENTO
+                                </span>
+
+                                <h3>
+                                    CupBoard Hosting
+                                </h3>
+                            </div>
+
+                            <span class="hosting-card__icon"
+                                  aria-hidden="true">
+                                ◫
+                            </span>
+
+                        </div>
+
+
+                        <p class="hosting-card__description">
+                            Para quienes necesitan que CupBoard
+                            administre la publicación y disponibilidad
+                            de su página web.
+                        </p>
+
+
+                        <div class="hosting-price">
+                            <strong>Plan a medida</strong>
+                            <span>Mensual o anual</span>
+                        </div>
+
+
+                        <div class="pricing-card__divider"></div>
+
+
+                        <ul class="feature-list">
+
+                            <li>
+                                Publicación del sitio web.
+                            </li>
+
+                            <li>
+                                Configuración técnica del alojamiento.
+                            </li>
+
+                            <li>
+                                Certificado SSL cuando el proveedor lo permita.
+                            </li>
+
+                            <li>
+                                Supervisión básica de disponibilidad.
+                            </li>
+
+                            <li>
+                                Soporte ante incidencias de alojamiento.
+                            </li>
+
+                        </ul>
+
+
+                        <a class="button button--secondary pricing-card__button"
+                           href="contacto.html?servicio=hosting">
+
+                            Consultar Hosting
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </article>
+
+
+
+                    <!-- CARE -->
+
+                    <article class="hosting-card hosting-card--featured">
+
+                        <div class="hosting-card__header">
+
+                            <div>
+                                <span class="hosting-card__label">
+                                    MANTENIMIENTO
+                                </span>
+
+                                <h3>
+                                    CupBoard Care
+                                </h3>
+                            </div>
+
+                            <span class="hosting-card__icon"
+                                  aria-hidden="true">
+                                ◈
+                            </span>
+
+                        </div>
+
+
+                        <p class="hosting-card__description">
+                            Para quienes buscan alojamiento y
+                            acompañamiento técnico periódico
+                            después de publicar su página.
+                        </p>
+
+
+                        <div class="hosting-price">
+                            <strong>Plan a medida</strong>
+                            <span>Mensual o anual</span>
+                        </div>
+
+
+                        <div class="pricing-card__divider"></div>
+
+
+                        <h4>
+                            Todo lo de Hosting, además de:
+                        </h4>
+
+
+                        <ul class="feature-list">
+
+                            <li>
+                                Revisión técnica periódica.
+                            </li>
+
+                            <li>
+                                Comprobación de enlaces y formularios acordados.
+                            </li>
+
+                            <li>
+                                Pequeñas modificaciones de contenido.
+                            </li>
+
+                            <li>
+                                Copias de seguridad según la infraestructura.
+                            </li>
+
+                            <li>
+                                Atención prioritaria de incidencias.
+                            </li>
+
+                        </ul>
+
+
+                        <a class="button button--primary pricing-card__button"
+                           href="contacto.html?servicio=care">
+
+                            Consultar Care
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+
+                <div class="hosting-conditions">
+
+                    <h3>
+                        Condiciones del alojamiento
+                    </h3>
+
+                    <p>
+                        Los planes pueden contratarse con facturación
+                        mensual o anual, según la propuesta.
+
+                        El dominio se cotiza por separado y,
+                        como buena práctica, se registra a nombre
+                        del cliente.
+
+                        El almacenamiento, los límites de soporte,
+                        las copias de seguridad y las modificaciones
+                        incluidas se detallan antes de contratar.
+                    </p>
+
+                </div>
+
             </div>
-            <div>
-                <ul class="solucion__lista">
-                    <li>Lista de servicios con una descripción clara de cada uno</li>
-                    <li>Solicitud de cita que tú recibes y confirmas</li>
-                    <li>Galería de tus trabajos, con tus propias fotos</li>
-                    <li>Preguntas frecuentes desplegables, horarios y cómo llegar</li>
-                </ul>
-            </div>
+
         </section>
 
-        <section class="wrap proceso-bloque" aria-labelledby="titulo-proceso">
-            <h2 id="titulo-proceso">Cómo trabajamos</h2>
-            <ol class="proceso">
-                <li><strong>Conversamos</strong><span>Nos cuentas qué hace tu negocio y qué imaginas.</span></li>
-                <li><strong>Proponemos el diseño</strong><span>Te mostramos cómo se vería tu página antes de construirla.</span></li>
-                <li><strong>Construimos y ajustamos</strong><span>Armamos la página y la revisamos contigo.</span></li>
-                <li><strong>Publicamos</strong><span>Dejamos tu página en línea y lista para recibir clientes.</span></li>
-            </ol>
+
+
+        <!-- =====================================
+             LÍMITES DEL SERVICIO
+        ====================================== -->
+
+        <section class="section scope-section"
+                 aria-labelledby="scope-title">
+
+            <div class="container scope-container">
+
+                <div class="scope-number">
+                    NUESTRA ESPECIALIDAD
+                </div>
+
+
+                <div class="scope-content">
+
+                    <h2 id="scope-title">
+                        Nos especializamos en hacer bien lo que ofrecemos.
+                    </h2>
+
+                    <p>
+                        CupBoard desarrolla páginas web informativas
+                        y corporativas. Nuestra prioridad es crear
+                        sitios profesionales, rápidos y funcionales
+                        dentro de un alcance bien definido.
+                    </p>
+
+                    <p>
+                        Por ahora no desarrollamos tiendas online,
+                        pasarelas de pago, sistemas de inventario,
+                        marketplaces ni aplicaciones empresariales
+                        complejas.
+                    </p>
+
+                </div>
+
+            </div>
+
         </section>
 
-        <section class="wrap cierre" aria-labelledby="titulo-cierre">
-            <h2 id="titulo-cierre">¿Cuál se parece más a tu negocio?</h2>
-            <p class="solucion__texto">Cuéntanos qué necesitas y te explicamos cómo lo resolveríamos.</p>
-            <div class="acciones">
-                <a class="boton" href="contacto.html">Cuéntanos tu idea</a>
+
+
+        <!-- =====================================
+             PROCESO DE TRABAJO
+        ====================================== -->
+
+        <section class="section solutions-process"
+                 aria-labelledby="solutions-process-title">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        Cómo trabajamos
+                    </span>
+
+                    <h2 id="solutions-process-title">
+                        Un proceso claro desde el primer contacto.
+                    </h2>
+
+                    <p>
+                        Queremos que sepas qué sucede en cada etapa
+                        de tu proyecto y qué puedes esperar de nosotros.
+                    </p>
+
+                </div>
+
+
+                <ol class="solutions-process__list">
+
+                    <li>
+
+                        <span class="process-number">
+                            01
+                        </span>
+
+                        <div>
+                            <h3>
+                                Conversamos
+                            </h3>
+
+                            <p>
+                                Conocemos tu negocio, escuchamos tu idea
+                                y entendemos qué necesitas.
+                            </p>
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <span class="process-number">
+                            02
+                        </span>
+
+                        <div>
+                            <h3>
+                                Preparamos tu propuesta
+                            </h3>
+
+                            <p>
+                                Definimos el alcance, las funcionalidades,
+                                los plazos y el presupuesto.
+                            </p>
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <span class="process-number">
+                            03
+                        </span>
+
+                        <div>
+                            <h3>
+                                Diseñamos y desarrollamos
+                            </h3>
+
+                            <p>
+                                Construimos el sitio y presentamos
+                                los avances para las revisiones acordadas.
+                            </p>
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <span class="process-number">
+                            04
+                        </span>
+
+                        <div>
+                            <h3>
+                                Entregamos y publicamos
+                            </h3>
+
+                            <p>
+                                Completamos la revisión final,
+                                publicamos la página y comenzamos
+                                el servicio contratado.
+                            </p>
+                        </div>
+
+                    </li>
+
+                </ol>
+
             </div>
+
         </section>
+
+
+
+        <!-- =====================================
+             PREGUNTAS FRECUENTES
+        ====================================== -->
+
+        <section class="section faq-section"
+                 aria-labelledby="faq-title">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        Información útil
+                    </span>
+
+                    <h2 id="faq-title">
+                        Preguntas frecuentes.
+                    </h2>
+
+                    <p>
+                        Algunas respuestas para ayudarte
+                        a conocer mejor nuestros servicios.
+                    </p>
+
+                </div>
+
+
+                <div class="faq-list">
+
+                    <details class="faq-item">
+
+                        <summary>
+                            ¿Cuánto cuesta una página web?
+                            <span aria-hidden="true">+</span>
+                        </summary>
+
+                        <p>
+                            Cada proyecto se cotiza individualmente.
+                            El precio depende del número de páginas,
+                            el diseño, las funcionalidades y el contenido.
+                            Después de conocer tu idea, te enviaremos
+                            una propuesta detallada.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            ¿Trabajan con clientes de otros países?
+                            <span aria-hidden="true">+</span>
+                        </summary>
+
+                        <p>
+                            Sí. Nuestro mercado principal es Venezuela,
+                            pero también atendemos solicitudes
+                            internacionales, siempre que podamos
+                            cumplir adecuadamente con los requisitos
+                            del proyecto.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            ¿Puedo contratar solamente el desarrollo?
+                            <span aria-hidden="true">+</span>
+                        </summary>
+
+                        <p>
+                            Sí. Podemos cotizar el desarrollo por separado
+                            y ofrecerte alternativas de alojamiento
+                            administrado por CupBoard.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            ¿El dominio está incluido?
+                            <span aria-hidden="true">+</span>
+                        </summary>
+
+                        <p>
+                            El dominio se cotiza por separado.
+                            Recomendamos registrarlo a nombre del cliente,
+                            mientras CupBoard puede encargarse
+                            de configurarlo.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            ¿Desarrollan tiendas online?
+                            <span aria-hidden="true">+</span>
+                        </summary>
+
+                        <p>
+                            No. Nuestro enfoque está en páginas
+                            informativas y corporativas, catálogos
+                            informativos y presentación de servicios.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            ¿Cuánto tiempo tarda un proyecto?
+                            <span aria-hidden="true">+</span>
+                        </summary>
+
+                        <p>
+                            Depende del alcance, el contenido disponible
+                            y las funcionalidades acordadas.
+                            El plazo se especificará en la propuesta
+                            antes de comenzar.
+                        </p>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             CTA FINAL
+        ====================================== -->
+
+        <section class="section solutions-cta">
+
+            <div class="container">
+
+                <div class="final-cta__box">
+
+                    <span class="eyebrow">
+                        El siguiente paso es tuyo
+                    </span>
+
+                    <h2>
+                        Tu negocio merece
+                        <span class="silver-text">
+                            una buena presencia digital.
+                        </span>
+                    </h2>
+
+                    <p>
+                        Cuéntanos qué necesitas y preparemos
+                        una propuesta que se adapte a tu negocio.
+                    </p>
+
+                    <a class="button button--primary"
+                       href="contacto.html">
+
+                        Hablemos de tu proyecto
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
 
-    <footer class="footer">
-        <div class="wrap footer__inner">
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer site-footer">
+
+        <div class="container site-footer__grid">
+
+
             <div class="footer__brand">
-                <a class="marca" href="../index.html">
-                    <svg class="marca__icono" width="26" height="36" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
-                    <span class="marca__texto">Cup<strong>Board</strong></span>
+
+                <a class="marca site-logo"
+                   href="../index.html"
+                   aria-label="CupBoard, inicio">
+
+                    <svg class="marca__icono"
+                         width="26"
+                         height="36"
+                         aria-hidden="true"
+                         focusable="false">
+
+                        <use href="#icono-cupboard"></use>
+
+                    </svg>
+
+                    <span class="marca__texto">
+                        Cup<strong>Board</strong>
+                    </span>
+
                 </a>
+
+
                 <p class="footer__text">
-                    Creamos páginas web a medida para que tu negocio sea fácil de encontrar y de contactar.
+                    Diseñamos y desarrollamos páginas web
+                    informativas y corporativas para negocios
+                    que quieren tener presencia profesional
+                    en Internet.
                 </p>
+
             </div>
 
-            <nav class="footer__col" aria-label="Navegación del pie de página">
-                <h2 class="footer__title">Navegación</h2>
+
+
+            <nav class="footer__col"
+                 aria-label="Servicios">
+
+                <h2 class="footer__title">
+                    Servicios
+                </h2>
+
                 <ul class="footer__links">
-                    <li><a href="nosotros.html">Nosotros</a></li>
-                    <li><a href="soluciones.html">Nuestras soluciones</a></li>
-                    <li><a href="insights.html">Guías</a></li>
-                    <li><a href="contacto.html">Contacto</a></li>
+
+                    <li>
+                        <a href="#paquetes">
+                            Desarrollo web
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#hosting">
+                            Hosting
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#hosting">
+                            Mantenimiento
+                        </a>
+                    </li>
+
                 </ul>
+
             </nav>
+
+
+
+            <nav class="footer__col"
+                 aria-label="Navegación">
+
+                <h2 class="footer__title">
+                    Explorar
+                </h2>
+
+                <ul class="footer__links">
+
+                    <li>
+                        <a href="../index.html">
+                            Inicio
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="nosotros.html">
+                            Nosotros
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="insights.html">
+                            Guías
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contacto.html">
+                            Contacto
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
         </div>
 
-        <div class="wrap footer__bottom">
-            <p>© <span id="year">2026</span> CupBoard. Todos los derechos reservados.</p>
+
+
+        <div class="container site-footer__bottom">
+
+            <p>
+                © <span id="year">2026</span>
+                CupBoard. Todos los derechos reservados.
+            </p>
+
+            <p>
+                Diseño y desarrollo web con atención al detalle.
+            </p>
+
         </div>
+
     </footer>
+
 </body>
 </html>
