@@ -1,126 +1,848 @@
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#090a0b">
+    <meta name="theme-color" content="#101114">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="Conoce quién está detrás de CupBoard, una agencia de páginas web interactivas para tiendas, restaurantes y negocios locales.">
+
+    <meta name="description"
+          content="Conoce CupBoard, una agencia independiente de diseño y desarrollo web que crea páginas informativas y corporativas para negocios y profesionales.">
+
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CupBoard">
     <meta property="og:title" content="Nosotros | CupBoard">
-    <meta property="og:description" content="Conoce quién está detrás de CupBoard.">
+    <meta property="og:description"
+          content="Conoce la filosofía, la historia y la forma de trabajar de CupBoard.">
+
     <meta name="twitter:card" content="summary">
-    <title>Nosotros | CupBoard</title>
+
+    <title>Nosotros | CupBoard — Diseño y desarrollo web</title>
+
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+    <!-- Sistema de diseño global y estilos específicos -->
     <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../css/silver-minimal.css">
     <link rel="stylesheet" href="../css/nosotros.css">
+
+    <!-- JavaScript externo -->
     <script type="module" src="../js/app.js"></script>
 </head>
+
+
 <body>
+
+    <!-- =====================================
+         ICONO DE MARCA
+    ====================================== -->
+
     <svg class="sprite" aria-hidden="true" focusable="false">
+
         <symbol id="icono-cupboard" viewBox="-2 -2 84 114">
-            <rect class="icono-cuerpo" x="0" y="0" width="80" height="100" rx="6" stroke="currentColor" stroke-width="3"/>
-            <line x1="0" y1="18" x2="80" y2="18" stroke="currentColor" stroke-width="2"/>
+
+            <rect class="icono-cuerpo"
+                  x="0" y="0" width="80" height="100" rx="6"
+                  stroke="currentColor" stroke-width="3"/>
+
+            <line x1="0" y1="18" x2="80" y2="18"
+                  stroke="currentColor" stroke-width="2"/>
+
             <circle class="icono-acento" cx="12" cy="9" r="3"/>
             <circle cx="22" cy="9" r="3" fill="currentColor"/>
             <circle cx="32" cy="9" r="3" fill="currentColor"/>
-            <line x1="40" y1="18" x2="40" y2="100" stroke="currentColor" stroke-width="2"/>
+
+            <line x1="40" y1="18" x2="40" y2="100"
+                  stroke="currentColor" stroke-width="2"/>
+
             <circle class="icono-acento" cx="32" cy="62" r="3.5"/>
             <circle class="icono-acento" cx="48" cy="62" r="3.5"/>
-            <rect x="7" y="100" width="9" height="9" rx="2" fill="currentColor"/>
-            <rect x="64" y="100" width="9" height="9" rx="2" fill="currentColor"/>
+
+            <rect x="7" y="100" width="9" height="9" rx="2"
+                  fill="currentColor"/>
+
+            <rect x="64" y="100" width="9" height="9" rx="2"
+                  fill="currentColor"/>
+
         </symbol>
+
     </svg>
 
-    <a class="salto" href="#contenido">Saltar al contenido</a>
 
-    <header class="cabecera">
-        <div class="wrap barra">
-            <a class="marca" href="../index.html">
-                <svg class="marca__icono" width="26" height="36" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
-                <span class="marca__texto">Cup<strong>Board</strong></span>
+
+    <!-- ACCESIBILIDAD -->
+
+    <a class="salto" href="#contenido">
+        Saltar al contenido
+    </a>
+
+
+
+    <!-- =====================================
+         NAVEGACIÓN
+    ====================================== -->
+
+    <header class="cabecera site-header">
+
+        <div class="wrap barra site-header__inner">
+
+            <a class="marca site-logo"
+               href="../index.html"
+               aria-label="CupBoard, inicio">
+
+                <svg class="marca__icono"
+                     width="26"
+                     height="36"
+                     aria-hidden="true"
+                     focusable="false">
+
+                    <use href="#icono-cupboard"></use>
+
+                </svg>
+
+                <span class="marca__texto">
+                    Cup<strong>Board</strong>
+                </span>
+
             </a>
-            <button class="menu" type="button" aria-controls="nav" aria-expanded="false" hidden>Menú</button>
-            <nav class="nav" id="nav" aria-label="Navegación principal">
-                <a href="../index.html">Inicio</a>
-                <a href="nosotros.html" aria-current="page">Nosotros</a>
-                <a href="soluciones.html">Nuestras soluciones</a>
-                <a href="insights.html">Guías</a>
-                <a class="boton" href="contacto.html">Hablemos de tu proyecto</a>
+
+
+
+            <button class="menu"
+                    type="button"
+                    aria-controls="nav"
+                    aria-expanded="false"
+                    aria-label="Abrir menú de navegación"
+                    hidden>
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+
+            <nav class="nav site-nav"
+                 id="nav"
+                 aria-label="Navegación principal">
+
+                <a href="../index.html">
+                    Inicio
+                </a>
+
+                <a href="soluciones.html">
+                    Soluciones
+                </a>
+
+                <a href="nosotros.html" aria-current="page">
+                    Nosotros
+                </a>
+
+                <a href="insights.html">
+                    Guías
+                </a>
+
+                <a class="boton button button--primary nav__cta"
+                   href="contacto.html">
+
+                    Solicitar presupuesto
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
             </nav>
+
         </div>
+
     </header>
 
+
+
     <main id="contenido" tabindex="-1">
-        <section class="wrap portada">
-            <div>
-                <h1>Detrás de CupBoard hay una sola persona.</h1>
-                <p class="bajada">
-                    Por ahora, CupBoard es un proyecto de una sola persona: yo diseño y construyo cada página,
-                    así que hablas directamente conmigo desde la primera idea hasta que tu página está en línea.
-                </p>
-                <!-- PENDIENTE: añadir nombre, foto y trayectoria real cuando quieras mostrarlos. No se han inventado datos personales ni proyectos. -->
+
+
+        <!-- =====================================
+             HERO / PRESENTACIÓN
+        ====================================== -->
+
+        <section class="about-hero">
+
+            <div class="container about-hero__grid">
+
+
+                <div class="about-hero__content">
+
+                    <span class="eyebrow">
+                        Conoce CupBoard
+                    </span>
+
+
+                    <h1>
+                        Detrás de cada proyecto,
+                        <span class="silver-text">
+                            hay una idea y una persona.
+                        </span>
+                    </h1>
+
+
+                    <p>
+                        CupBoard es una agencia independiente de diseño
+                        y desarrollo web creada con un propósito:
+                        ayudar a negocios y profesionales a tener
+                        su propio espacio en Internet.
+                    </p>
+
+
+                    <p>
+                        Trabajamos con atención directa, comunicación
+                        cercana y un enfoque centrado en entregar
+                        páginas web que representen verdaderamente
+                        a cada negocio.
+                    </p>
+
+
+                    <div class="about-hero__actions">
+
+                        <a class="button button--primary"
+                           href="contacto.html">
+
+                            Conversemos sobre tu proyecto
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ELEMENTO VISUAL DE MARCA -->
+
+                <div class="about-identity">
+
+                    <div class="about-identity__frame">
+
+                        <span class="about-identity__label">
+                            IDENTIDAD / 001
+                        </span>
+
+
+                        <div class="about-identity__symbol">
+
+                            <svg viewBox="-2 -2 84 114"
+                                 aria-hidden="true"
+                                 focusable="false">
+
+                                <use href="#icono-cupboard"></use>
+
+                            </svg>
+
+                        </div>
+
+
+                        <div class="about-identity__name">
+
+                            <span>CUPBOARD</span>
+
+                            <p>
+                                YOUR BUSINESS.
+                                YOUR DIGITAL SPACE.
+                            </p>
+
+                        </div>
+
+
+                        <span class="about-identity__index">
+                            EST. / INDEPENDENT STUDIO
+                        </span>
+
+                    </div>
+
+                    <div class="about-identity__caption">
+                        Una identidad. Una visión. Cada proyecto, diferente.
+                    </div>
+
+                </div>
+
             </div>
+
         </section>
 
-        <section class="wrap historia" aria-labelledby="titulo-nombre">
-            <div>
-                <h2 id="titulo-nombre">Por qué CupBoard</h2>
-                <p class="historia__texto">
-                    En un armario se guarda la ropa, y la ropa es parte de lo que hace atractiva a una persona.
-                    En CupBoard, en vez de ropa, se guardan las páginas web que le dan atractivo a tu negocio.
-                </p>
+
+
+        <!-- =====================================
+             HISTORIA DEL NOMBRE
+        ====================================== -->
+
+        <section class="section about-story"
+                 aria-labelledby="about-story-title">
+
+            <div class="container about-story__grid">
+
+
+                <div class="about-story__heading">
+
+                    <span class="eyebrow">
+                        El origen del nombre
+                    </span>
+
+                    <h2 id="about-story-title">
+                        ¿Por qué
+                        <span class="silver-text">CupBoard?</span>
+                    </h2>
+
+                    <span class="about-story__index">
+                        BRAND STORY / 001
+                    </span>
+
+                </div>
+
+
+
+                <div class="about-story__content">
+
+                    <p class="about-story__lead">
+                        Un armario guarda aquello que forma parte
+                        de nuestra identidad. Nuestra ropa, nuestro
+                        estilo y nuestra personalidad.
+                    </p>
+
+
+                    <p>
+                        De esa idea nace CupBoard.
+
+                        Así como la ropa puede contribuir a la imagen
+                        de una persona, creemos que una página web
+                        puede transformar la forma en que un negocio
+                        se presenta ante sus clientes.
+                    </p>
+
+
+                    <p>
+                        En lugar de guardar prendas, en CupBoard
+                        creamos espacios digitales donde los negocios
+                        pueden mostrar lo que hacen, comunicar su
+                        identidad y dar a conocer aquello que los
+                        hace únicos.
+                    </p>
+
+
+                    <div class="about-story__signature">
+
+                        <span></span>
+
+                        <p>
+                            Cada negocio merece un espacio propio.
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
-            <svg class="historia__icono" viewBox="-2 -2 84 114" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
+
         </section>
 
-        <section class="wrap compromisos" aria-labelledby="titulo-compromisos">
-            <h2 id="titulo-compromisos">Qué puedes esperar</h2>
-            <ul class="compromisos__lista">
-                <li>Hablas directamente con quien diseña y construye tu página</li>
-                <li>Ves cómo se verá tu página antes de que se construya</li>
-                <li>Una página pensada para que tus clientes te encuentren y te contacten</li>
-                <li>Un servicio enfocado en páginas web interactivas, sin tienda online ni pagos en línea</li>
-            </ul>
+
+
+        <!-- =====================================
+             FUNDADOR / AGENCIA INDEPENDIENTE
+        ====================================== -->
+
+        <section class="section founder-section"
+                 aria-labelledby="founder-title">
+
+            <div class="container founder-layout">
+
+
+                <div class="founder-visual">
+
+                    <div class="founder-visual__frame">
+
+                        <div class="founder-visual__top">
+
+                            <span>01</span>
+
+                            <span>INDEPENDENT STUDIO</span>
+
+                        </div>
+
+
+                        <div class="founder-visual__center">
+
+                            <div class="founder-visual__monogram">
+                                CB
+                            </div>
+
+                            <span>
+                                CUPBOARD
+                            </span>
+
+                        </div>
+
+
+                        <div class="founder-visual__bottom">
+
+                            <span>IDEAS</span>
+                            <span>DESIGN</span>
+                            <span>DEVELOPMENT</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="founder-content">
+
+                    <span class="eyebrow">
+                        Quién está detrás
+                    </span>
+
+
+                    <h2 id="founder-title">
+                        Atención directa.
+                        <span class="silver-text">
+                            Compromiso personal.
+                        </span>
+                    </h2>
+
+
+                    <p>
+                        Actualmente, CupBoard es un proyecto
+                        independiente dirigido por una sola persona.
+                        Me encargo de diseñar, desarrollar y gestionar
+                        cada proyecto.
+                    </p>
+
+
+                    <p>
+                        Esto significa que desde el primer contacto
+                        hasta la publicación de tu página, hablas
+                        directamente con la persona que trabaja
+                        en tu proyecto.
+                    </p>
+
+
+                    <p>
+                        Mi objetivo es construir una agencia basada
+                        en la calidad del trabajo, la comunicación
+                        transparente y la confianza que se gana
+                        con cada entrega.
+                    </p>
+
+
+                    <div class="founder-highlight">
+
+                        <span class="founder-highlight__symbol">
+                            “
+                        </span>
+
+                        <p>
+                            No se trata de desarrollar muchas páginas,
+                            sino de hacer que cada proyecto realmente
+                            valga la pena.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </section>
 
-        <section class="wrap cierre" aria-labelledby="titulo-cierre">
-            <h2 id="titulo-cierre">¿Tienes una idea para tu negocio?</h2>
-            <p class="cierre__texto">Cuéntame qué imaginas y vemos cómo convertirlo en una página web.</p>
-            <div class="acciones">
-                <a class="boton" href="contacto.html">Cuéntanos tu idea</a>
+
+
+        <!-- =====================================
+             FILOSOFÍA Y COMPROMISOS
+        ====================================== -->
+
+        <section class="section about-values"
+                 aria-labelledby="values-title">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        Nuestra forma de trabajar
+                    </span>
+
+                    <h2 id="values-title">
+                        Lo que puedes esperar de CupBoard.
+                    </h2>
+
+                    <p>
+                        Queremos que cada cliente sepa qué puede
+                        esperar de nosotros y cómo cuidamos
+                        cada parte de su proyecto.
+                    </p>
+
+                </div>
+
+
+
+                <div class="values-grid">
+
+
+                    <article class="value-card">
+
+                        <span class="value-card__number">
+                            01
+                        </span>
+
+                        <div class="value-card__icon">
+                            ◉
+                        </div>
+
+                        <h3>
+                            Atención personal
+                        </h3>
+
+                        <p>
+                            Hablas directamente con quien diseña
+                            y desarrolla tu página. Sin intermediarios
+                            ni procesos innecesariamente complicados.
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="value-card">
+
+                        <span class="value-card__number">
+                            02
+                        </span>
+
+                        <div class="value-card__icon">
+                            ◫
+                        </div>
+
+                        <h3>
+                            Trabajo personalizado
+                        </h3>
+
+                        <p>
+                            Cada negocio tiene necesidades diferentes.
+                            Adaptamos la estructura y el diseño
+                            al objetivo de cada proyecto.
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="value-card">
+
+                        <span class="value-card__number">
+                            03
+                        </span>
+
+                        <div class="value-card__icon">
+                            ↔
+                        </div>
+
+                        <h3>
+                            Comunicación transparente
+                        </h3>
+
+                        <p>
+                            Definimos desde el principio el alcance,
+                            los plazos y las condiciones de cada entrega.
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="value-card">
+
+                        <span class="value-card__number">
+                            04
+                        </span>
+
+                        <div class="value-card__icon">
+                            ✓
+                        </div>
+
+                        <h3>
+                            Compromiso con la calidad
+                        </h3>
+
+                        <p>
+                            Buscamos que cada página sea funcional,
+                            visualmente coherente y esté adaptada
+                            a los diferentes dispositivos.
+                        </p>
+
+                    </article>
+
+                </div>
+
             </div>
+
         </section>
+
+
+
+        <!-- =====================================
+             ESPECIALIZACIÓN
+        ====================================== -->
+
+        <section class="section about-focus"
+                 aria-labelledby="focus-title">
+
+            <div class="container about-focus__grid">
+
+
+                <div>
+
+                    <span class="eyebrow">
+                        Nuestra especialidad
+                    </span>
+
+                    <h2 id="focus-title">
+                        Preferimos hacer bien
+                        <span class="silver-text">
+                            aquello que sabemos ofrecer.
+                        </span>
+                    </h2>
+
+                </div>
+
+
+
+                <div class="about-focus__content">
+
+                    <p>
+                        CupBoard se enfoca en crear páginas web
+                        informativas y corporativas para pequeños
+                        negocios, profesionales independientes
+                        y empresas.
+                    </p>
+
+
+                    <p>
+                        No buscamos abarcar todos los campos
+                        del desarrollo tecnológico. Queremos
+                        concentrarnos en crear buenas páginas web
+                        y ofrecer un servicio que podamos respaldar.
+                    </p>
+
+
+                    <div class="about-focus__tags">
+
+                        <span>Diseño web</span>
+                        <span>Desarrollo web</span>
+                        <span>Responsive design</span>
+                        <span>Hosting</span>
+                        <span>Mantenimiento</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             CTA FINAL
+        ====================================== -->
+
+        <section class="section about-cta">
+
+            <div class="container">
+
+                <div class="final-cta__box">
+
+                    <span class="eyebrow">
+                        Construyamos algo juntos
+                    </span>
+
+
+                    <h2>
+                        Tu idea merece
+                        <span class="silver-text">
+                            convertirse en realidad.
+                        </span>
+                    </h2>
+
+
+                    <p>
+                        Cuéntame sobre tu negocio, tus objetivos
+                        y lo que tienes en mente.
+
+                        Me encantará conocer tu proyecto
+                        y preparar una propuesta para ayudarte
+                        a darle su propio espacio en Internet.
+                    </p>
+
+
+                    <a class="button button--primary"
+                       href="contacto.html">
+
+                        Hablemos de tu proyecto
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
 
-    <footer class="footer">
-        <div class="wrap footer__inner">
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer site-footer">
+
+        <div class="container site-footer__grid">
+
+
             <div class="footer__brand">
-                <a class="marca" href="../index.html">
-                    <svg class="marca__icono" width="26" height="36" aria-hidden="true" focusable="false"><use href="#icono-cupboard"/></svg>
-                    <span class="marca__texto">Cup<strong>Board</strong></span>
+
+                <a class="marca site-logo"
+                   href="../index.html"
+                   aria-label="CupBoard, inicio">
+
+                    <svg class="marca__icono"
+                         width="26"
+                         height="36"
+                         aria-hidden="true"
+                         focusable="false">
+
+                        <use href="#icono-cupboard"></use>
+
+                    </svg>
+
+                    <span class="marca__texto">
+                        Cup<strong>Board</strong>
+                    </span>
+
                 </a>
+
+
                 <p class="footer__text">
-                    Creamos páginas web a medida para que tu negocio sea fácil de encontrar y de contactar.
+                    Creamos páginas web informativas y corporativas
+                    para que tu negocio tenga una presencia
+                    profesional en Internet.
                 </p>
+
             </div>
 
-            <nav class="footer__col" aria-label="Navegación del pie de página">
-                <h2 class="footer__title">Navegación</h2>
+
+
+            <nav class="footer__col"
+                 aria-label="Servicios">
+
+                <h2 class="footer__title">
+                    Servicios
+                </h2>
+
                 <ul class="footer__links">
-                    <li><a href="nosotros.html">Nosotros</a></li>
-                    <li><a href="soluciones.html">Nuestras soluciones</a></li>
-                    <li><a href="insights.html">Guías</a></li>
-                    <li><a href="contacto.html">Contacto</a></li>
+
+                    <li>
+                        <a href="soluciones.html">
+                            Desarrollo web
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="soluciones.html#hosting">
+                            Hosting
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="soluciones.html#hosting">
+                            Mantenimiento
+                        </a>
+                    </li>
+
                 </ul>
+
             </nav>
+
+
+
+            <nav class="footer__col"
+                 aria-label="Navegación">
+
+                <h2 class="footer__title">
+                    Explorar
+                </h2>
+
+                <ul class="footer__links">
+
+                    <li>
+                        <a href="../index.html">
+                            Inicio
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="soluciones.html">
+                            Soluciones
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="insights.html">
+                            Guías
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contacto.html">
+                            Contacto
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
         </div>
 
-        <div class="wrap footer__bottom">
-            <p>© <span id="year">2026</span> CupBoard. Todos los derechos reservados.</p>
+
+
+        <div class="container site-footer__bottom">
+
+            <p>
+                © <span id="year">2026</span>
+                CupBoard. Todos los derechos reservados.
+            </p>
+
+            <p>
+                Diseño y desarrollo web con atención al detalle.
+            </p>
+
         </div>
+
     </footer>
+
 </body>
+
 </html>
