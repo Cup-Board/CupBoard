@@ -1,0 +1,755 @@
+
+/* =========================================
+   CUPBOARD
+   HOME PAGE
+   home.css
+========================================= */
+
+
+/* 1. HERO PRINCIPAL */
+
+.home-hero {
+    position: relative;
+    overflow: hidden;
+
+    padding-block: 115px 100px;
+}
+
+.home-hero::before {
+    content: "";
+
+    position: absolute;
+    top: 5%;
+    right: -15%;
+
+    width: 600px;
+    height: 600px;
+
+    background: radial-gradient(
+        circle,
+        rgba(192, 192, 192, 0.08),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+.hero__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+
+    align-items: center;
+    gap: 70px;
+}
+
+.hero__content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 690px;
+}
+
+.hero__content h1 {
+    max-width: 720px;
+    margin-bottom: 26px;
+}
+
+.hero__content > p {
+    max-width: 570px;
+    margin-top: 25px;
+
+    font-size: 1.08rem;
+    line-height: 1.8;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 14px;
+    margin-top: 34px;
+}
+
+.hero__trust {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-top: 42px;
+}
+
+.hero__trust-line {
+    width: 34px;
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background: var(--cb-silver);
+}
+
+.hero__trust p {
+    font-size: 0.8rem;
+    letter-spacing: 0.025em;
+}
+
+
+/* 2. PREVISUALIZACIÓN DEL NAVEGADOR */
+
+.hero__visual {
+    position: relative;
+
+    width: 100%;
+    max-width: 540px;
+
+    margin-left: auto;
+}
+
+.browser-card {
+    overflow: hidden;
+
+    background: #17181b;
+
+    border: 1px solid rgba(225, 225, 225, 0.22);
+    border-radius: 19px;
+
+    box-shadow:
+        0 35px 90px rgba(0, 0, 0, 0.4),
+        0 0 55px rgba(192, 192, 192, 0.055);
+
+    transform: perspective(1400px) rotateY(-5deg);
+
+    transition: transform 500ms ease;
+}
+
+.browser-card:hover {
+    transform: perspective(1400px) rotateY(0deg) translateY(-5px);
+}
+
+.browser-card__header {
+    min-height: 52px;
+
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+
+    gap: 10px;
+    padding-inline: 17px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    background: #1c1d21;
+}
+
+.browser-card__controls {
+    display: flex;
+    gap: 6px;
+}
+
+.browser-card__controls span {
+    display: block;
+
+    width: 8px;
+    height: 8px;
+
+    background: #73767c;
+    border-radius: 50%;
+}
+
+.browser-card__controls span:first-child {
+    background: #b8b8b8;
+}
+
+.browser-card__address {
+    padding: 6px 12px;
+
+    color: #999da3;
+    background: #111216;
+
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 5px;
+
+    text-align: center;
+    font-size: 0.65rem;
+}
+
+.browser-card__menu {
+    color: #a7a9ad;
+    text-align: right;
+    letter-spacing: 2px;
+}
+
+.browser-card__content {
+    min-height: 380px;
+    padding: 26px 28px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 20%,
+            rgba(192, 192, 192, 0.09),
+            transparent 55%
+        ),
+        #141519;
+}
+
+
+/* 3. CONTENIDO DE LA PREVISUALIZACIÓN */
+
+.preview-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.preview-navigation > strong {
+    color: #e7e7e7;
+
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+}
+
+.preview-navigation > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.preview-navigation > div span {
+    color: #b7b8bc;
+    font-size: 0.58rem;
+}
+
+.preview-hero {
+    padding-block: 46px;
+}
+
+.preview-label {
+    display: inline-block;
+    margin-bottom: 16px;
+
+    color: #c5c5c5;
+
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+}
+
+.preview-hero h2 {
+    max-width: 400px;
+
+    font-size: clamp(1.75rem, 3vw, 2.55rem);
+    font-weight: 650;
+
+    letter-spacing: -0.055em;
+    line-height: 1.13;
+}
+
+.preview-hero h2 span {
+    display: block;
+    color: #aaaeb4;
+}
+
+.preview-hero p {
+    max-width: 270px;
+    margin-top: 15px;
+
+    color: #a4a7ad;
+
+    font-size: 0.74rem;
+    line-height: 1.7;
+}
+
+.preview-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 22px;
+    padding: 9px 15px;
+
+    color: #171719;
+    background: linear-gradient(110deg, #e5e5e5, #b6b8bc);
+
+    border-radius: 5px;
+
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.preview-bottom {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 10px;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255,255,255,0.13);
+}
+
+.preview-bottom div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.preview-bottom strong {
+    color: #e0e0e0;
+    font-size: 0.88rem;
+}
+
+.preview-bottom span {
+    color: #96999f;
+    font-size: 0.6rem;
+}
+
+.visual-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    margin-top: 19px;
+
+    color: var(--cb-muted);
+    font-size: 0.73rem;
+}
+
+.visual-caption__dot {
+    width: 7px;
+    height: 7px;
+
+    background: var(--cb-silver);
+    border-radius: 50%;
+}
+
+
+/* 4. FRANJA INFORMATIVA */
+
+.intro-strip {
+    background: #17191d;
+    border-block: 1px solid var(--cb-border);
+}
+
+.intro-strip__inner {
+    min-height: 135px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.intro-strip__inner p {
+    max-width: 730px;
+
+    color: #e2e2e2;
+
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    line-height: 1.5;
+}
+
+.intro-strip__inner > span {
+    flex-shrink: 0;
+
+    color: var(--cb-silver-dark);
+
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+
+/* 5. TARJETAS DE SERVICIOS */
+
+.service-card {
+    min-height: 325px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card__number {
+    position: absolute;
+    top: 24px;
+    right: 26px;
+
+    color: #777a80;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+}
+
+.service-card > h3 {
+    max-width: 240px;
+}
+
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    width: fit-content;
+
+    margin-top: auto;
+    padding-top: 25px;
+
+    color: var(--cb-silver-light);
+
+    font-size: 0.85rem;
+    font-weight: 650;
+
+    transition: gap var(--cb-transition);
+}
+
+.card-link:hover {
+    gap: 17px;
+}
+
+
+/* 6. SECTORES */
+
+.sectors-section {
+    background: #141519;
+}
+
+.section-heading--split {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+
+    align-items: end;
+    gap: 50px;
+}
+
+.section-heading--split > p {
+    padding-bottom: 7px;
+}
+
+.sector-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    border-top: 1px solid var(--cb-border);
+    border-left: 1px solid var(--cb-border);
+}
+
+.sector-card {
+    position: relative;
+
+    min-height: 280px;
+    padding: 29px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    gap: 35px;
+
+    background: #191b20;
+
+    border-right: 1px solid var(--cb-border);
+    border-bottom: 1px solid var(--cb-border);
+
+    transition:
+        background var(--cb-transition),
+        transform var(--cb-transition);
+}
+
+.sector-card:hover {
+    background: #25272c;
+    transform: translateY(-4px);
+}
+
+.sector-card__number {
+    color: #91959d;
+
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+}
+
+.sector-card h3 {
+    margin-bottom: 12px;
+}
+
+.sector-card p {
+    max-width: 280px;
+    font-size: 0.88rem;
+}
+
+.sector-card__arrow {
+    position: absolute;
+    right: 27px;
+    bottom: 25px;
+
+    width: 37px;
+    height: 37px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--cb-silver-light);
+
+    border: 1px solid var(--cb-border);
+    border-radius: 50%;
+
+    transition:
+        color var(--cb-transition),
+        background var(--cb-transition);
+}
+
+.sector-card:hover .sector-card__arrow {
+    color: #111;
+    background: var(--cb-silver-light);
+}
+
+.sectors-note {
+    margin-top: 22px;
+    font-size: 0.77rem;
+}
+
+
+/* 7. PROCESO DE TRABAJO */
+
+.process-section {
+    background: #101114;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.process-item {
+    padding: 25px 23px 20px;
+
+    border-top: 1px solid var(--cb-border);
+    border-left: 1px solid var(--cb-border);
+}
+
+.process-item:last-child {
+    border-right: 1px solid var(--cb-border);
+}
+
+.process-item__number {
+    display: inline-block;
+    margin-bottom: 43px;
+
+    color: var(--cb-silver);
+
+    font-size: 1.65rem;
+    font-weight: 650;
+    letter-spacing: -0.05em;
+}
+
+.process-item h3 {
+    font-size: 1.08rem;
+}
+
+.process-item p {
+    margin-top: 13px;
+    font-size: 0.84rem;
+}
+
+
+/* 8. CTA DE INICIO */
+
+.home-hero + .intro-strip + section {
+    position: relative;
+}
+
+.final-cta {
+    padding-block: 35px 110px;
+}
+
+
+/* 9. ANIMACIONES */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fadeUp 750ms ease both;
+}
+
+.animate-delay-1 {
+    animation-delay: 120ms;
+}
+
+.animate-delay-2 {
+    animation-delay: 240ms;
+}
+
+.animate-delay-3 {
+    animation-delay: 360ms;
+}
+
+
+/* 10. TABLET */
+
+@media (max-width: 900px) {
+
+    .hero__grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero__visual {
+        max-width: 600px;
+        margin-inline: auto;
+    }
+
+    .section-heading--split {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .sector-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .process-item:nth-child(2) {
+        border-right: 1px solid var(--cb-border);
+    }
+
+    .process-item:nth-child(n+3) {
+        border-top: 0;
+    }
+
+}
+
+
+/* 11. MÓVIL */
+
+@media (max-width: 600px) {
+
+    .home-hero {
+        padding-block: 75px 65px;
+    }
+
+    .hero__content h1 {
+        font-size: clamp(2.6rem, 12vw, 3.7rem);
+    }
+
+    .hero__content > p {
+        font-size: 0.95rem;
+    }
+
+    .hero__actions {
+        flex-direction: column;
+    }
+
+    .hero__actions .button {
+        width: 100%;
+    }
+
+    .hero__trust {
+        margin-top: 28px;
+    }
+
+    .browser-card {
+        transform: none;
+    }
+
+    .browser-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .browser-card__content {
+        min-height: 330px;
+        padding: 20px 17px;
+    }
+
+    .preview-navigation > div {
+        gap: 8px;
+    }
+
+    .preview-navigation > div span {
+        font-size: 0.52rem;
+    }
+
+    .preview-hero {
+        padding-block: 39px;
+    }
+
+    .intro-strip__inner {
+        min-height: auto;
+
+        padding-block: 30px;
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .sector-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sector-card {
+        min-height: 230px;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .process-item {
+        min-height: 190px;
+
+        border-right: 1px solid var(--cb-border);
+        border-top: 0;
+    }
+
+    .process-item:first-child {
+        border-top: 1px solid var(--cb-border);
+    }
+
+    .process-item:nth-child(n+3) {
+        border-top: 0;
+    }
+
+    .process-item__number {
+        margin-bottom: 25px;
+    }
+
+    .final-cta {
+        padding-bottom: 75px;
+    }
+
+}
+
+
+/* 12. MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .browser-card,
+    .sector-card,
+    .card,
+    .card-link {
+        transition: none;
+    }
+
+    .browser-card:hover,
+    .sector-card:hover,
+    .card:hover {
+        transform: none;
+    }
+
+}
