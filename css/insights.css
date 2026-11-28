@@ -1,108 +1,952 @@
-/* ==========================================
-    PÁGINA: GUÍAS (insights.html)
-    Usa las variables y componentes de ../styles.css
-   ========================================== */
 
-/* Texto solo para lectores de pantalla */
-.solo-lector {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
+/* =========================================
+   CUPBOARD — INSIGHTS PAGE
+   SILVER MINIMAL
+========================================= */
+
+
+/* 1. HERO EDITORIAL */
+
+.insights-hero {
+    position: relative;
     overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+
+    padding-block: 105px 100px;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 40%,
+            rgba(192,192,192,0.08),
+            transparent 50%
+        ),
+        var(--cb-bg);
+
+    border-bottom: 1px solid var(--cb-border);
 }
 
-/* Filtros: solo aparecen si JavaScript funciona */
-.filtros {
+.insights-hero__inner {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+
+    align-items: center;
+    gap: 80px;
+}
+
+.insights-hero__content {
+    max-width: 700px;
+}
+
+.insights-hero__content h1 {
+    font-size: clamp(2.8rem, 5.5vw, 4.7rem);
+    line-height: 1.07;
+    letter-spacing: -0.055em;
+}
+
+.insights-hero__content > p {
+    max-width: 570px;
+    margin-top: 24px;
+
+    font-size: 0.98rem;
+    line-height: 1.85;
+}
+
+.insights-hero__content .button {
+    margin-top: 32px;
+}
+
+
+/* 2. ILUSTRACIÓN EDITORIAL */
+
+.insights-hero__visual {
+    width: 100%;
+    max-width: 430px;
+    margin-left: auto;
+}
+
+.editorial-index {
+    display: block;
+    margin-bottom: 13px;
+
+    color: var(--cb-silver-dark);
+
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.editorial-visual {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 370px;
+    padding: 29px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background:
+        radial-gradient(
+            circle at 80% 15%,
+            rgba(255,255,255,0.16),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #45484e,
+            #212328 53%,
+            #15161a
+        );
+
+    border: 1px solid rgba(235,235,235,0.22);
+    border-radius: 18px;
+
+    box-shadow: 0 28px 60px rgba(0,0,0,0.32);
+}
+
+.editorial-visual::before,
+.editorial-visual::after {
+    content: "";
+    position: absolute;
+
+    width: 240px;
+    height: 240px;
+
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.editorial-visual::before {
+    top: -95px;
+    right: -65px;
+
+    box-shadow:
+        0 0 0 25px rgba(255,255,255,0.025),
+        0 0 0 50px rgba(255,255,255,0.018);
+}
+
+.editorial-visual::after {
+    right: -120px;
+    bottom: -150px;
+}
+
+.editorial-visual__line {
+    position: absolute;
+    top: 0;
+    left: 38px;
+
+    width: 1px;
+    height: 100%;
+
+    background: rgba(255,255,255,0.08);
+}
+
+.editorial-visual__number {
+    position: relative;
+    z-index: 1;
+
+    color: rgba(255,255,255,0.13);
+
+    font-size: 8rem;
+    font-weight: 750;
+    line-height: 1;
+
+    letter-spacing: -0.1em;
+}
+
+.editorial-visual__text {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.editorial-visual__text > span {
+    color: #c8c8c8;
+
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.editorial-visual__text strong {
+    max-width: 300px;
+
+    color: #f0f0f0;
+
+    font-size: 2.1rem;
+    font-weight: 650;
+    line-height: 1.12;
+    letter-spacing: -0.055em;
+}
+
+.editorial-visual__footer {
+    position: relative;
+    z-index: 1;
+
+    padding-top: 18px;
+    margin-top: 25px;
+
+    color: #b5b7bc;
+
+    border-top: 1px solid rgba(255,255,255,0.17);
+
+    font-size: 0.63rem;
+    font-weight: 650;
+    letter-spacing: 0.13em;
+}
+
+
+/* 3. INTRODUCCIÓN */
+
+.insights-intro {
+    background: #17191d;
+    border-bottom: 1px solid var(--cb-border);
+}
+
+.insights-intro__inner {
+    min-height: 230px;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+    gap: 70px;
+}
+
+.insights-intro__inner h2 {
+    max-width: 580px;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+}
+
+.insights-intro__inner > p {
+    max-width: 500px;
+
+    font-size: 0.92rem;
+    line-height: 1.9;
+}
+
+
+/* 4. BIBLIOTECA */
+
+.insights-library {
+    background: var(--cb-bg);
+}
+
+.insights-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.insights-heading > p {
+    max-width: 370px;
+    padding-bottom: 7px;
+}
+
+
+/* 5. FILTROS */
+
+.insights-filter-area {
+    margin-bottom: 30px;
+}
+
+.insights-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: .75rem;
-    padding-bottom: 2rem;
+    align-items: center;
+    gap: 10px;
+}
+
+.insights-filters[hidden] {
+    display: none !important;
 }
 
 .filtro {
-    min-height: 44px;
-    padding: .4rem 1rem;
-    border: 1px solid var(--borde-campo);
-    border-radius: .5rem;
-    background: var(--panel);
-    color: var(--plata);
+    min-height: 40px;
+    padding: 9px 17px;
+
+    color: var(--cb-muted);
+    background: #191b20;
+
+    border: 1px solid var(--cb-border);
+    border-radius: 100px;
+
+    font-size: 0.79rem;
     font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        color var(--cb-transition),
+        background var(--cb-transition),
+        border-color var(--cb-transition);
 }
 
-.filtro:hover { border-color: var(--plata); }
+.filtro:hover {
+    color: var(--cb-silver-light);
+    border-color: var(--cb-border-hover);
+}
 
 .filtro[aria-pressed="true"] {
-    border-color: var(--plata);
-    background: var(--plata);
-    color: var(--fondo);
+    color: #171719;
+    background: var(--cb-silver-light);
+    border-color: var(--cb-silver-light);
 }
 
-/* Cada guía: título y propósito a un lado, consejos al otro */
-.guia {
+
+/* 6. CUADRÍCULA DE GUÍAS */
+
+.guides-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem 3rem;
-    padding-block: 3rem;
-    border-top: 1px solid var(--linea);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+    gap: 22px;
 }
 
-.guia h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
-
-.guia__para {
-    margin-top: .5rem;
-    color: var(--suave);
-    font-size: .9rem;
-    font-weight: 600;
+.guide-card[hidden] {
+    display: none !important;
 }
 
-.guia__intro {
-    max-width: 48ch;
-    margin-top: 1rem;
-    font-size: 1.05rem;
+.guide-card {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #191b20;
+
+    border: 1px solid var(--cb-border);
+    border-radius: 18px;
+
+    transition:
+        transform var(--cb-transition),
+        border-color var(--cb-transition),
+        background var(--cb-transition);
+}
+
+.guide-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--cb-border-hover);
+    background: #1e2025;
+}
+
+
+/* 7. ZONA VISUAL DE LAS TARJETAS */
+
+.guide-card__visual {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 205px;
+    padding: 20px 23px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background: linear-gradient(
+        145deg,
+        #393c42,
+        #202227
+    );
+
+    border-bottom: 1px solid var(--cb-border);
+}
+
+.guide-card__visual::before {
+    content: "";
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    right: -65px;
+    top: -105px;
+
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 28px rgba(255,255,255,0.025),
+        0 0 0 56px rgba(255,255,255,0.015);
+
+    pointer-events: none;
+}
+
+.guide-card__visual-index,
+.guide-card__visual-caption {
+    position: relative;
+    z-index: 1;
+
+    color: #c3c5ca;
+
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.guide-card__visual-caption {
+    padding-top: 13px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+}
+
+.guide-card__graphic {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.guide-card__graphic-number {
+    color: rgba(255,255,255,0.65);
+
+    font-size: 4.5rem;
+    font-weight: 750;
+    line-height: 1;
+
+    letter-spacing: -0.09em;
+}
+
+.guide-card__graphic-lines {
+    width: 44%;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.guide-card__graphic-lines span {
+    display: block;
+    height: 2px;
+
+    background: rgba(255,255,255,0.5);
+    border-radius: 4px;
+}
+
+.guide-card__graphic-lines span:nth-child(2) {
+    width: 75%;
+}
+
+.guide-card__graphic-lines span:nth-child(3) {
+    width: 48%;
+}
+
+
+/* 8. VARIACIONES VISUALES */
+
+.guide-card__visual--general {
+    background: linear-gradient(
+        145deg,
+        #494b50,
+        #25272c
+    );
+}
+
+.guide-card__visual--store {
+    background: linear-gradient(
+        145deg,
+        #3e4348,
+        #1c2024
+    );
+}
+
+.guide-card__visual--restaurant {
+    background: linear-gradient(
+        145deg,
+        #484744,
+        #252421
+    );
+}
+
+.guide-card__visual--local {
+    background: linear-gradient(
+        145deg,
+        #42464a,
+        #202328
+    );
+}
+
+
+/* 9. ILUSTRACIÓN DE TIENDA */
+
+.store-graphic {
+    width: 115px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.store-graphic__top {
+    height: 27px;
+
+    background: #d0d0d0;
+
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 6px 6px 0 0;
+}
+
+.store-graphic__body {
+    display: flex;
+    gap: 5px;
+
+    padding: 12px 8px;
+
+    background: rgba(20,21,24,0.75);
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-top: 0;
+}
+
+.store-graphic__body span {
+    flex: 1;
+    height: 45px;
+
+    background: linear-gradient(
+        145deg,
+        #b8b8b8,
+        #56585d
+    );
+
+    border-radius: 3px;
+}
+
+
+/* 10. ILUSTRACIÓN DE MENÚ */
+
+.menu-graphic {
+    width: 105px;
+    padding: 13px;
+
+    background: #dedede;
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 5px;
+
+    transform: rotate(3deg);
+}
+
+.menu-graphic > span {
+    display: block;
+    margin-bottom: 12px;
+
+    color: #242424;
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.menu-graphic > div {
+    width: 100%;
+    height: 2px;
+
+    margin-top: 9px;
+
+    background: #777;
+}
+
+.menu-graphic > div:nth-child(3) {
+    width: 72%;
+}
+
+.menu-graphic > div:nth-child(4) {
+    width: 86%;
+}
+
+
+/* 11. ILUSTRACIÓN DE UBICACIÓN */
+
+.location-graphic {
+    width: 115px;
+    height: 100px;
+
+    position: relative;
+
+    display: grid;
+    place-items: center;
+}
+
+.location-graphic__circle {
+    width: 66px;
+    height: 66px;
+
+    display: grid;
+    place-items: center;
+
+    background: rgba(220,220,220,0.14);
+
+    border: 1px solid rgba(255,255,255,0.36);
+    border-radius: 50%;
+}
+
+.location-graphic__circle span {
+    width: 23px;
+    height: 23px;
+
+    background: #e2e2e2;
+    border: 5px solid #898c92;
+
+    border-radius: 50%;
+}
+
+.location-graphic__line {
+    position: absolute;
+
+    width: 105px;
+    height: 1px;
+
+    background: rgba(255,255,255,0.38);
+    transform: rotate(-35deg);
+}
+
+
+/* 12. CONTENIDO DE LAS TARJETAS */
+
+.guide-card__content {
+    flex: 1;
+
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.guide-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 22px;
+}
+
+.guide-category {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 10px;
+
+    color: var(--cb-silver-light);
+    background: #292c32;
+
+    border: 1px solid var(--cb-border);
+    border-radius: 100px;
+
+    font-size: 0.62rem;
+    font-weight: 750;
+    letter-spacing: 0.09em;
+}
+
+.guide-reading {
+    color: var(--cb-silver-dark);
+
+    font-size: 0.62rem;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+}
+
+.guide-card h3 {
+    max-width: 490px;
+
+    font-size: 1.42rem;
+    line-height: 1.28;
+    letter-spacing: -0.04em;
+}
+
+.guide-card__content > .guia__intro {
+    margin-top: 13px;
+
+    color: var(--cb-muted);
+
+    font-size: 0.86rem;
+    line-height: 1.8;
+}
+
+.guide-card__details {
+    margin-top: 25px;
+    padding-top: 21px;
+
+    border-top: 1px solid var(--cb-border);
+}
+
+.guide-card__details h4 {
+    margin-bottom: 17px;
+
+    color: var(--cb-silver-light);
+
+    font-size: 0.85rem;
+    font-weight: 650;
 }
 
 .guia__consejos {
-    display: grid;
-    gap: .9rem;
-    margin: 0;
-    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 0;
     list-style: none;
-    background: var(--panel);
-    border: 1px solid var(--linea);
-    border-radius: 1rem;
 }
 
-.guia__consejos li { display: flex; gap: .75rem; }
+.guia__consejos li {
+    position: relative;
+
+    padding-left: 22px;
+
+    color: var(--cb-muted);
+
+    font-size: 0.81rem;
+    line-height: 1.7;
+}
 
 .guia__consejos li::before {
     content: "";
-    flex: none;
-    width: .5rem;
-    height: .5rem;
-    margin-top: .6em;
+
+    position: absolute;
+    left: 0;
+    top: 9px;
+
+    width: 6px;
+    height: 6px;
+
+    background: var(--cb-silver);
     border-radius: 50%;
-    background: var(--accent);
 }
 
-/* Cierre con llamada a la acción */
-.cierre {
-    padding-block: 3rem 5rem;
-    border-top: 1px solid var(--linea);
+.guide-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--cb-border);
+
+    color: var(--cb-silver-dark);
+
+    font-size: 0.62rem;
+    font-weight: 650;
+    letter-spacing: 0.07em;
 }
 
-.cierre__texto {
-    max-width: 48ch;
-    margin-top: 1rem;
-    font-size: 1.1rem;
+
+/* 13. MENSAJE FINAL DE LA BIBLIOTECA */
+
+.insights-empty[hidden] {
+    display: none !important;
 }
 
-@media (min-width: 56em) {
-    .guia {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        align-items: start;
+.insights-empty {
+    margin-top: 25px;
+
+    padding: 20px;
+
+    color: var(--cb-muted);
+    background: var(--cb-surface);
+
+    border: 1px solid var(--cb-border);
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+
+/* 14. REFLEXIÓN */
+
+.insights-note-section {
+    padding-block: 85px;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 50%,
+            rgba(192,192,192,0.075),
+            transparent 55%
+        ),
+        #17191d;
+
+    border-block: 1px solid var(--cb-border);
+}
+
+.insights-note {
+    max-width: 850px;
+    text-align: center;
+}
+
+.insights-note h2 {
+    max-width: 760px;
+    margin-inline: auto;
+
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.insights-note > p {
+    max-width: 650px;
+
+    margin: 22px auto 0;
+
+    font-size: 0.91rem;
+    line-height: 1.9;
+}
+
+
+/* 15. CTA FINAL */
+
+.insights-cta {
+    padding-top: 85px;
+    background: var(--cb-bg);
+}
+
+
+/* 16. ESTADOS DE ACCESIBILIDAD */
+
+.filtro:focus-visible {
+    outline: 2px solid var(--cb-silver-light);
+    outline-offset: 4px;
+}
+
+.guide-card[hidden] {
+    display: none !important;
+}
+
+
+/* 17. TABLET */
+
+@media (max-width: 900px) {
+
+    .insights-hero__inner {
+        grid-template-columns: 1fr;
+        gap: 50px;
     }
+
+    .insights-hero__visual {
+        max-width: 580px;
+        margin-inline: auto;
+    }
+
+    .insights-intro__inner {
+        grid-template-columns: 1fr;
+        gap: 22px;
+
+        padding-block: 60px;
+    }
+
+    .insights-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .guides-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+
+/* 18. MÓVIL */
+
+@media (max-width: 600px) {
+
+    .insights-hero {
+        padding-block: 75px;
+    }
+
+    .insights-hero__content h1 {
+        font-size: clamp(2.5rem, 10vw, 3.6rem);
+    }
+
+    .insights-hero__content > p {
+        font-size: 0.9rem;
+    }
+
+    .editorial-visual {
+        min-height: 300px;
+        padding: 22px;
+    }
+
+    .editorial-visual__number {
+        font-size: 6.5rem;
+    }
+
+    .editorial-visual__text strong {
+        font-size: 1.8rem;
+    }
+
+    .insights-intro__inner {
+        min-height: auto;
+        padding-block: 60px;
+    }
+
+    .insights-heading {
+        margin-bottom: 30px;
+    }
+
+    .insights-filters {
+        gap: 8px;
+    }
+
+    .filtro {
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 0.72rem;
+    }
+
+    .guides-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .guide-card__visual {
+        min-height: 180px;
+    }
+
+    .guide-card__content {
+        padding: 22px;
+    }
+
+    .guide-card h3 {
+        font-size: 1.3rem;
+    }
+
+    .guide-card__footer {
+        font-size: 0.55rem;
+    }
+
+    .insights-note-section {
+        padding-block: 65px;
+    }
+
+    .insights-cta {
+        padding-top: 60px;
+    }
+
+}
+
+
+/* 19. MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .guide-card,
+    .filtro {
+        transition: none;
+    }
+
+    .guide-card:hover {
+        transform: none;
+    }
+
 }
