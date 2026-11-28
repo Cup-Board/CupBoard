@@ -4,6 +4,7 @@
 const filtros = document.querySelector('.filtros');
 const guias = document.querySelectorAll('.guia');
 const aviso = document.querySelector('#filtro-aviso');
+const mensajeVacio = document.querySelector('#insights-empty');
 
 if (filtros && guias.length > 0) {
     filtros.hidden = false;
@@ -12,22 +13,46 @@ if (filtros && guias.length > 0) {
         let visibles = 0;
 
         guias.forEach((guia) => {
-            const mostrar = tipo === 'todos' || guia.dataset.tipo === 'todos' || guia.dataset.tipo === tipo;
+            const tipoGuia = guia.dataset.tipo;
+
+            const mostrar =
+                tipo === 'todos' ||
+                tipoGuia === 'todos' ||
+                tipoGuia === tipo;
+
             guia.hidden = !mostrar;
-            if (mostrar) visibles += 1;
+
+            if (mostrar) {
+                visibles += 1;
+            }
         });
 
         filtros.querySelectorAll('button[data-filtro]').forEach((boton) => {
-            boton.setAttribute('aria-pressed', String(boton.dataset.filtro === tipo));
+            const activo = boton.dataset.filtro === tipo;
+            boton.setAttribute('aria-pressed', String(activo));
         });
 
         if (aviso) {
-            aviso.textContent = visibles === 1 ? 'Mostrando 1 guía.' : `Mostrando ${visibles} guías.`;
+            aviso.textContent = visibles === 1
+                ? 'Mostrando 1 guía.'
+                : `Mostrando ${visibles} guías.`;
+        }
+
+        if (mensajeVacio) {
+            mensajeVacio.hidden = visibles !== 0;
         }
     };
 
     filtros.addEventListener('click', (evento) => {
+        if (!(evento.target instanceof Element)) return;
+
         const boton = evento.target.closest('button[data-filtro]');
-        if (boton) aplicarFiltro(boton.dataset.filtro);
+
+        if (boton && filtros.contains(boton)) {
+            aplicarFiltro(boton.dataset.filtro);
+        }
     });
+
+    // Estado inicial: mostrar todas las guías.
+    aplicarFiltro('todos');
 }
