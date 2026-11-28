@@ -1,96 +1,92 @@
-/* ==========================================
-    1. VARIABLES Y CONFIGURACIÓN GLOBAL (:root)
-   ========================================== */
-:root {
-    /* Forzar modo oscuro de forma nativa en el navegador */
-    color-scheme: dark;
 
-    /* Paleta de colores del sitio */
-    --fondo: #090a0b;
-    --panel: #131517;
-    --plata: #e0e3e7;
-    --texto: #cbd0d6;
-    --suave: #aeb4bc;
-    --linea: #383c41;
-    --borde-campo: #707780;
-    --accent: #38bdf8; /* Acento para la marca, enlaces y destaques */
-
-    /* Efectos reutilizables */
-    --metal: linear-gradient(115deg, #f3f4f6, #b6bcc4 58%, #d8dde3);
-    --sombra: 0 8px 32px rgb(207 215 225 / 10%);
-
-    /* Ancho máximo predeterminado para contenedores */
-    --ancho: 73rem;
-
-    /* Punto de quiebre del menú (documentado aquí; las media queries usan 56em) */
-}
+/* =========================================
+   CUPBOARD
+   BASE STRUCTURE
+   styles.css
+========================================= */
 
 
-/* ==========================================
-    2. RESETEO Y ESTILOS BASE
-   ========================================== */
-*, *::before, *::after {
+/* 1. RESET */
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
-/* Espacio superior al navegar mediante anclajes (la cabecera es sticky) */
 html {
-    scroll-padding-top: 6rem;
+    min-width: 320px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
 }
 
 body {
-    margin: 0;
     min-height: 100vh;
+    margin: 0;
+
     display: flex;
     flex-direction: column;
-    background: var(--fondo);
-    color: var(--texto);
-    font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.7;
 }
 
-/* <main> ocupa el espacio disponible y empuja el footer hacia abajo */
 main {
     flex: 1;
+    min-width: 0;
 }
 
-/* El destino del enlace "Saltar al contenido" no necesita contorno al recibir el foco */
 main:focus {
     outline: none;
 }
 
-h1, h2, h3, p, figure {
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
     margin: 0;
 }
 
-h1, h2, h3 {
-    color: var(--plata);
-    line-height: 1.08;
-    letter-spacing: -.04em;
+img,
+svg {
+    max-width: 100%;
 }
 
-h1 {
-    max-width: 20ch;
-    font-size: clamp(2.25rem, 8vw, 5.4rem);
+img {
+    display: block;
 }
 
-h2 {
-    font-size: clamp(1.8rem, 3.3vw, 3rem);
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-h3 {
-    font-size: 1.4rem;
+button,
+input,
+select,
+textarea {
+    font: inherit;
 }
 
-a { color: inherit; text-decoration: none; }
-button, input, select, textarea { font: inherit; }
-button, summary { cursor: pointer; }
+button,
+summary {
+    cursor: pointer;
+}
 
-[hidden] { display: none !important; }
+[hidden] {
+    display: none !important;
+}
 
-/* Accesibilidad: foco visible al navegar con teclado */
-:focus-visible { outline: 3px solid var(--plata); outline-offset: 4px; }
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
 
-/* Sprite SVG: está en el documento pero no ocupa espacio */
+
+/* 2. SVG SPRITE */
+
 .sprite {
     position: absolute;
     width: 0;
@@ -99,111 +95,29 @@ button, summary { cursor: pointer; }
 }
 
 
-/* ==========================================
-    3. CLASES UTILITARIAS Y COMPONENTES GLOBALES
-   ========================================== */
+/* 3. CONTENEDORES */
+
 .wrap {
-    width: min(var(--ancho), calc(100% - 2.5rem));
+    width: min(73rem, calc(100% - 2.5rem));
     margin-inline: auto;
 }
 
-/* Numeraciones decorativas */
-.numero {
-    color: var(--suave);
-    font-size: .76rem;
-    font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
+.container {
+    width: min(1180px, calc(100% - 48px));
+    margin-inline: auto;
 }
 
-/* Frase de apertura: es una oración completa, así que se mantiene en minúsculas por legibilidad */
-.etiqueta {
-    color: var(--suave);
-    font-size: 1rem;
-    font-weight: 600;
-}
 
-.etiqueta + :is(h1, h2, h3) { margin-top: .85rem; }
-.bajada { max-width: 61ch; margin-top: 1.4rem; font-size: clamp(1.05rem, 2vw, 1.2rem); }
-.acciones { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.8rem; }
+/* 4. ESTRUCTURA DE NAVEGACIÓN */
 
-/* Botón principal */
-.boton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 46px;
-    padding: .7rem 1.2rem;
-    border: 1px solid #c4c9d0;
-    border-radius: .65rem;
-    background: var(--metal);
-    color: #101113;
-    font-weight: 700;
-    text-align: center;
-    box-shadow: var(--sombra);
-}
-
-.boton:hover:not(:disabled) { filter: brightness(1.08); }
-.boton:disabled { opacity: .65; cursor: wait; }
-
-/* Enlace con subrayado */
-.enlace { color: var(--plata); font-weight: 600; text-decoration: underline; text-underline-offset: .28em; }
-.enlace:hover { color: #fff; }
-
-/* Enlace de accesibilidad "Saltar al contenido" */
-.salto {
-    position: fixed;
-    top: .75rem;
-    left: 1rem;
-    z-index: 10;
-    padding: .6rem 1rem;
-    background: var(--plata);
-    color: var(--fondo);
-    transform: translateY(-160%);
-    transition: transform .2s ease;
-}
-.salto:focus { transform: none; }
-
-
-/* ==========================================
-    4. MARCA (LOGO), CABECERA Y NAVEGACIÓN
-   ========================================== */
-
-/* Logo: icono + palabra. Se usa en la cabecera y en el footer */
-.marca {
-    display: inline-flex;
-    align-items: center;
-    gap: .65rem;
-    min-height: 44px;
-    color: var(--plata);
-    font-size: 1.22rem;
-    font-weight: 750;
-    letter-spacing: -.04em;
-}
-.marca strong { color: var(--accent); font-weight: inherit; }
-.marca__icono { flex: none; }
-
-/* Colores del símbolo (se aplican dentro del <symbol> del sprite) */
-.icono-cuerpo { fill: var(--panel); }
-.icono-acento { fill: var(--accent); }
-
-.cabecera {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: var(--fondo);
-    border-bottom: 1px solid var(--linea);
-}
-
-/* Móvil primero: marca y botón de menú en una fila; la navegación debajo */
 .barra {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: .25rem 1.5rem;
+    gap: 12px 24px;
+
     min-height: 76px;
-    padding-block: .5rem;
 }
 
 .nav {
@@ -211,177 +125,214 @@ button, summary { cursor: pointer; }
     flex-basis: 100%;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0 1.25rem;
-    font-size: .94rem;
+    gap: 0 20px;
 }
-.nav a:not(.boton) { display: flex; align-items: center; min-height: 44px; color: var(--texto); }
-.nav a:not(.boton):hover { color: #fff; }
-.nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .35em; }
 
-/* Con JavaScript activo, la navegación móvil se pliega dentro del botón "Menú" */
-.js .nav { display: none; }
+.nav a:not(.boton) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* Con JavaScript, el menú se pliega hasta que se abre */
+
+.js .nav {
+    display: none;
+}
+
 .js .nav.is-open {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding-bottom: 1rem;
+    padding-bottom: 16px;
 }
-.js .nav .boton { margin-top: .75rem; }
+
+.js .nav .boton {
+    margin-top: 12px;
+}
+
+
+/* 5. BOTÓN DE MENÚ */
 
 .menu {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: .4rem .9rem;
-    border: 1px solid var(--borde-campo);
-    border-radius: .5rem;
-    background: var(--panel);
-    color: var(--plata);
-}
-
-@media (min-width: 56em) {
-    .barra { flex-wrap: nowrap; }
-
-    .nav,
-    .js .nav,
-    .js .nav.is-open {
-        display: flex;
-        flex-direction: row;
-        flex-basis: auto;
-        flex-wrap: nowrap;
-        align-items: center;
-        gap: clamp(.9rem, 2vw, 1.75rem);
-        padding-bottom: 0;
-    }
-    .js .nav .boton { margin-top: 0; }
-
-    .menu { display: none; }
-}
-
-
-/* ==========================================
-    5. SECCIÓN DE PORTADA (HERO)
-   ========================================== */
-.portada {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    padding-block: clamp(3.5rem, 8vw, 7rem);
-}
-
-
-/* ==========================================
-    6. FRANJA DE RUTAS (bloques 01, 02, 03)
-   ========================================== */
-.franja {
-    padding-bottom: 5rem;
-}
-
-.franja h2 {
-    margin-bottom: 2rem;
-}
-
-.rutas {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 1.5rem;
-}
-
-.rutas a {
-    display: flex;
+    justify-content: center;
     flex-direction: column;
-    gap: .75rem;
-    padding: 2rem;
-    background: var(--panel);
-    border: 1px solid var(--linea);
-    border-radius: 1rem;
-    transition: border-color .2s ease, transform .2s ease;
+    gap: 5px;
+
+    min-width: 43px;
+    min-height: 43px;
+    padding: 10px;
 }
 
-.rutas a:hover {
-    border-color: var(--plata);
-    transform: translateY(-4px);
-}
-
-.rutas span strong {
+.menu span {
     display: block;
-    color: var(--plata);
-    font-size: 1.15rem;
-    margin-bottom: .25rem;
-}
-
-.rutas span small {
-    color: var(--suave);
-    font-size: .9rem;
+    width: 18px;
+    height: 2px;
 }
 
 
-/* ==========================================
-    7. PIE DE PÁGINA (FOOTER)
-   ========================================== */
-.footer {
-    background: var(--panel);
-    color: var(--suave);
-    padding-top: 4rem;
-    border-top: 1px solid var(--linea);
+/* 6. COMPATIBILIDAD CON BOTONES ANTIGUOS */
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 46px;
+    padding: 11px 20px;
+
+    text-align: center;
+    font-weight: 650;
 }
+
+.boton:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* 7. MARCA */
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+
+    min-height: 44px;
+    flex-shrink: 0;
+}
+
+.marca__icono {
+    display: block;
+    flex-shrink: 0;
+}
+
+
+/* 8. ACCESIBILIDAD */
+
+.salto {
+    position: fixed;
+    top: 12px;
+    left: 15px;
+    z-index: 2000;
+
+    padding: 12px 18px;
+
+    transform: translateY(-160%);
+}
+
+.salto:focus {
+    transform: translateY(0);
+}
+
+
+/* 9. FOOTER */
 
 .footer__inner {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    padding-bottom: 3rem;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 40px;
+
+    padding-bottom: 45px;
 }
 
-.footer .marca { color: #fff; }
-
-.footer__text { max-width: 34ch; margin-top: 1rem; font-size: .9rem; line-height: 1.7; }
-
-.footer__title {
-    margin-bottom: 1rem;
-    font-size: .82rem;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: #fff;
+.footer__text {
+    max-width: 380px;
+    margin-top: 18px;
 }
 
 .footer__links {
-    list-style: none;
+    display: grid;
+    gap: 6px;
+
     padding: 0;
     margin: 0;
-    display: grid;
-    gap: .25rem;
-    font-size: .9rem;
+
+    list-style: none;
 }
-.footer__links a { display: inline-block; padding-block: .3rem; }
-.footer__links a:hover { color: var(--accent); }
 
 .footer__bottom {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: .75rem;
-    padding-block: 1.4rem;
-    border-top: 1px solid rgb(255 255 255 / 10%);
-    font-size: .82rem;
-}
+    gap: 12px;
 
-@media (min-width: 48em) {
-    .footer__inner { grid-template-columns: 1.6fr 1fr; }
+    padding-block: 22px;
 }
 
 
-/* ==========================================
-    8. PREFERENCIAS DE MOVIMIENTO REDUCIDO
-   ========================================== */
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-        scroll-behavior: auto !important;
+/* 10. PANTALLAS GRANDES */
+
+@media (min-width: 56em) {
+
+    .barra {
+        flex-wrap: nowrap;
     }
-    .rutas a:hover { transform: none; }
+
+    .nav,
+    .js .nav,
+    .js .nav.is-open {
+        display: flex;
+        flex-basis: auto;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+
+        gap: clamp(14px, 2vw, 28px);
+        padding-bottom: 0;
+    }
+
+    .js .nav .boton {
+        margin-top: 0;
+    }
+
+    .menu {
+        display: none;
+    }
+
+}
+
+
+/* 11. TABLETAS Y MÓVILES */
+
+@media (max-width: 760px) {
+
+    .footer__inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .wrap {
+        width: calc(100% - 36px);
+    }
+
+    .container {
+        width: calc(100% - 36px);
+    }
+
+    .footer__bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+
+/* 12. MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
 }
