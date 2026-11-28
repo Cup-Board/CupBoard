@@ -22,6 +22,15 @@ const MENSAJES = {
 const TIEMPO_MAXIMO_MS = 15000;
 const form = document.querySelector('#formulario-contacto');
 
+// Permite que los botones de cada paquete precarguen la selección en el formulario.
+if (form) {
+    const paqueteSolicitado = new URLSearchParams(window.location.search).get('paquete');
+    const selectorPaquete = form.elements.paquete;
+    if (paqueteSolicitado && [...selectorPaquete.options].some((opcion) => opcion.value === paqueteSolicitado)) {
+        selectorPaquete.value = paqueteSolicitado;
+    }
+}
+
 if (form) {
     const estado = form.querySelector('.estado');
     const boton = form.querySelector('button[type="submit"]');
@@ -96,6 +105,9 @@ if (form) {
             nombre: form.elements.nombre.value.trim(),
             correo: form.elements.correo.value.trim(),
             tipo_negocio: form.elements.tipo_negocio.value,
+            pais: form.elements.pais.value.trim(),
+            paquete: form.elements.paquete.value,
+            modalidad_hosting: form.elements.modalidad_hosting.value,
             mensaje: form.elements.mensaje.value.trim(),
         };
 
