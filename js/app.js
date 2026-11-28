@@ -1,45 +1,108 @@
-// Marca el documento como "con JavaScript" para que el CSS pueda plegar el menú móvil.
-// Sin JavaScript, la navegación sigue visible y usable.
+
+/* =========================================
+   CUPBOARD — APP
+   Navegación y funciones globales
+========================================= */
+
+// Activar los estilos específicos de JavaScript
 document.documentElement.classList.add('js');
+
+
+/* =========================================
+   1. MENÚ DE NAVEGACIÓN
+========================================= */
 
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('#nav');
 
 if (menu && nav) {
-    // El botón viene oculto en el HTML; solo se muestra si este script funciona.
+
+    // Mostrar el botón cuando JavaScript esté disponible
     menu.hidden = false;
 
     const escritorio = window.matchMedia('(min-width: 56em)');
 
-    const cerrarMenu = () => {
-        nav.classList.remove('is-open');
-        menu.setAttribute('aria-expanded', 'false');
+
+    // Gestionar el estado del menú
+    const actualizarMenu = (abierto) => {
+
+        nav.classList.toggle('is-open', abierto);
+
+        menu.setAttribute(
+            'aria-expanded',
+            String(abierto)
+        );
+
+        menu.setAttribute(
+            'aria-label',
+            abierto
+                ? 'Cerrar menú de navegación'
+                : 'Abrir menú de navegación'
+        );
+
     };
 
+
+    // Alternar menú
     menu.addEventListener('click', () => {
-        const abierto = nav.classList.toggle('is-open');
-        menu.setAttribute('aria-expanded', String(abierto));
+
+        const abierto =
+            !nav.classList.contains('is-open');
+
+        actualizarMenu(abierto);
+
     });
 
-    // Cierra el menú al elegir un enlace
+
+    // Cerrar al seleccionar un enlace
     nav.addEventListener('click', (evento) => {
-        if (evento.target.closest('a')) cerrarMenu();
-    });
 
-    // Cierra con Escape y devuelve el foco al botón
-    document.addEventListener('keydown', (evento) => {
-        if (evento.key === 'Escape' && nav.classList.contains('is-open')) {
-            cerrarMenu();
-            menu.focus();
+        if (
+            evento.target instanceof Element &&
+            evento.target.closest('a')
+        ) {
+            actualizarMenu(false);
         }
+
     });
 
-    // Al pasar a pantalla ancha, el menú deja de ser desplegable
-    escritorio.addEventListener('change', (evento) => {
-        if (evento.matches) cerrarMenu();
+
+    // Cerrar mediante Escape
+    document.addEventListener('keydown', (evento) => {
+
+        if (
+            evento.key === 'Escape' &&
+            nav.classList.contains('is-open')
+        ) {
+
+            actualizarMenu(false);
+            menu.focus();
+
+        }
+
     });
+
+
+    // Cerrar al cambiar a escritorio
+    escritorio.addEventListener('change', (evento) => {
+
+        if (evento.matches) {
+            actualizarMenu(false);
+        }
+
+    });
+
 }
 
-// Año del pie de página
+
+/* =========================================
+   2. AÑO AUTOMÁTICO DEL FOOTER
+========================================= */
+
 const anio = document.querySelector('#year');
-if (anio) anio.textContent = String(new Date().getFullYear());
+
+if (anio) {
+    anio.textContent = String(
+        new Date().getFullYear()
+    );
+}
